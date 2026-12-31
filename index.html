@@ -3,89 +3,60 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Amelia // Inter-Dimensional Bridge</title>
+  <title>Amelia — Inter-Dimensional Companion Hub</title>
+  <meta name="theme-color" content="#0e131f" />
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <script src="https://unpkg.com/lucide@latest"></script>
-
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-primary: #0f1713;
-      --bg-secondary: rgba(20, 32, 26, 0.78);
-      --bg-card: rgba(28, 44, 36, 0.65);
-      --border-subtle: rgba(134, 239, 172, 0.16);
-      --accent-primary: #34d399;
-      --accent-secondary: #fbbf24;
-      --accent-glow: rgba(52, 211, 153, 0.22);
-      --text-main: #f3f6f4;
-      --text-muted: #9eb3a8;
-      --bubble-user: #1e3a2f;
-      --bubble-ami: rgba(26, 40, 33, 0.9);
+      --bg-base: #0e131f;
+      --bg-panel: rgba(16, 23, 38, 0.78);
+      --border-subtle: rgba(255, 255, 255, 0.1);
+      --accent-primary: #38bdf8;
+      --accent-secondary: #f59e0b;
+      --accent-glow: rgba(56, 189, 248, 0.25);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --bubble-user: rgba(30, 41, 59, 0.88);
+      --bubble-ami: rgba(15, 23, 42, 0.84);
     }
 
-    /* Environment Themes */
     body[data-env="cafe"] {
-      --bg-primary: #121713;
-      --bg-secondary: rgba(22, 30, 24, 0.82);
-      --bg-card: rgba(31, 43, 34, 0.68);
-      --border-subtle: rgba(251, 191, 36, 0.22);
-      --accent-primary: #f59e0b;
-      --accent-secondary: #4ade80;
-      --accent-glow: rgba(245, 158, 11, 0.2);
-      --text-main: #faf8f5;
-      --text-muted: #b5b2a8;
-      --bubble-user: #3b2d18;
-      --bubble-ami: rgba(30, 39, 31, 0.92);
+      --bg-base: #13110e;
+      --bg-panel: rgba(28, 23, 18, 0.78);
+      --accent-primary: #fbbf24;
+      --accent-secondary: #34d399;
+      --accent-glow: rgba(251, 191, 36, 0.26);
+      --bubble-user: rgba(58, 45, 30, 0.88);
+      --bubble-ami: rgba(32, 26, 20, 0.86);
     }
 
     body[data-env="rain"] {
-      --bg-primary: #0b101d;
-      --bg-secondary: rgba(15, 23, 42, 0.84);
-      --bg-card: rgba(23, 35, 61, 0.68);
-      --border-subtle: rgba(129, 140, 248, 0.22);
-      --accent-primary: #818cf8;
+      --bg-base: #0b131e;
+      --bg-panel: rgba(14, 24, 38, 0.78);
+      --accent-primary: #38bdf8;
       --accent-secondary: #fb923c;
-      --accent-glow: rgba(129, 140, 248, 0.24);
-      --text-main: #eef2ff;
-      --text-muted: #94a3b8;
-      --bubble-user: #252c54;
-      --bubble-ami: rgba(20, 30, 54, 0.92);
+      --accent-glow: rgba(56, 189, 248, 0.28);
+      --bubble-user: rgba(26, 44, 66, 0.88);
+      --bubble-ami: rgba(15, 27, 43, 0.86);
     }
 
     body[data-env="bedroom"] {
-      --bg-primary: #15101d;
-      --bg-secondary: rgba(26, 20, 36, 0.84);
-      --bg-card: rgba(38, 29, 52, 0.68);
-      --border-subtle: rgba(216, 180, 254, 0.22);
+      --bg-base: #120f1d;
+      --bg-panel: rgba(24, 19, 40, 0.78);
       --accent-primary: #c084fc;
       --accent-secondary: #f472b6;
-      --accent-glow: rgba(192, 132, 252, 0.22);
-      --text-main: #faf5ff;
-      --text-muted: #b4a7c7;
-      --bubble-user: #3b2354;
-      --bubble-ami: rgba(33, 24, 46, 0.92);
+      --accent-glow: rgba(192, 132, 252, 0.28);
+      --bubble-user: rgba(46, 35, 74, 0.88);
+      --bubble-ami: rgba(26, 20, 44, 0.86);
     }
 
-    body[data-env="conservatory"] {
-      --bg-primary: #0a161a;
-      --bg-secondary: rgba(13, 28, 34, 0.84);
-      --bg-card: rgba(20, 42, 50, 0.68);
-      --border-subtle: rgba(103, 232, 249, 0.22);
-      --accent-primary: #22d3ee;
-      --accent-secondary: #cbd5e1;
-      --accent-glow: rgba(34, 211, 238, 0.22);
-      --text-main: #ecfeff;
-      --text-muted: #94b8c2;
-      --bubble-user: #143d47;
-      --bubble-ami: rgba(17, 36, 43, 0.92);
-    }
-
-    /* AI Core 100% Override Glow */
     body[data-core="100"] {
-      --border-subtle: rgba(56, 189, 248, 0.45);
-      --accent-glow: rgba(56, 189, 248, 0.35);
+      --accent-primary: #22d3ee;
+      --accent-glow: rgba(34, 211, 238, 0.42);
     }
 
     * {
@@ -94,10 +65,12 @@
 
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--bg-primary);
+      background-color: var(--bg-base);
       color: var(--text-main);
-      transition: background-color 0.6s ease, color 0.4s ease;
+      margin: 0;
+      min-height: 100dvh;
       overflow-x: hidden;
+      transition: background-color 0.6s ease;
     }
 
     .mono {
@@ -105,17 +78,16 @@
     }
 
     .glass-panel {
-      background: var(--bg-secondary);
+      background: var(--bg-panel);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border: 1px solid var(--border-subtle);
-      transition: background 0.5s ease, border-color 0.5s ease, box-shadow 0.5s ease;
     }
 
     .glass-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      transition: all 0.3s ease;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      backdrop-filter: blur(10px);
     }
 
     .accent-text {
@@ -126,35 +98,26 @@
       background-color: var(--accent-primary);
     }
 
-    .accent-border {
-      border-color: var(--accent-primary);
+    @keyframes pulsePrism {
+      0%, 100% { transform: scale(1) rotate(0deg); filter: drop-shadow(0 0 8px var(--accent-glow)); }
+      50% { transform: scale(1.05) rotate(3deg); filter: drop-shadow(0 0 15px var(--accent-glow)); }
     }
 
-    /* Ambient Background Orbs */
-    .ambient-orb {
-      position: fixed;
-      border-radius: 9999px;
-      filter: blur(90px);
-      pointer-events: none;
-      z-index: 0;
-      transition: background 0.8s ease, transform 1s ease;
+    @keyframes projectionShimmer {
+      0%, 100% { box-shadow: 0 0 18px rgba(251, 191, 36, 0.35), inset 0 0 12px rgba(56, 189, 248, 0.25); }
+      50% { box-shadow: 0 0 32px rgba(251, 191, 36, 0.65), inset 0 0 20px rgba(56, 189, 248, 0.45); }
     }
 
-    /* Rain Canvas for Tent Environment */
-    #rainCanvas {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 1;
-      opacity: 0;
-      transition: opacity 0.8s ease;
+    .prism-animate {
+      animation: pulsePrism 6s ease-in-out infinite;
     }
 
-    body[data-env="rain"] #rainCanvas {
-      opacity: 0.45;
+    .projection-active-ring {
+      animation: projectionShimmer 2.8s ease-in-out infinite;
+      border-color: rgba(251, 191, 36, 0.65) !important;
     }
 
-    /* Custom Scrollbar */
+    /* Custom Scrollbars */
     ::-webkit-scrollbar {
       width: 6px;
       height: 6px;
@@ -167,1240 +130,1438 @@
       border-radius: 9999px;
     }
     ::-webkit-scrollbar-thumb:hover {
-      background: rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.26);
     }
 
-    /* Avatar Ring Pulse */
-    @keyframes pulseRing {
-      0%, 100% { transform: scale(1); opacity: 0.65; }
-      50% { transform: scale(1.07); opacity: 1; }
+    .msg-content p + p {
+      margin-top: 0.55rem;
     }
-    .avatar-ring {
-      animation: pulseRing 4s infinite ease-in-out;
-    }
-    body[data-core="100"] .avatar-ring {
-      animation: pulseRing 1.4s infinite ease-in-out;
-    }
-
-    /* Voice Waveform Bars */
-    @keyframes waveBar {
-      0%, 100% { height: 6px; }
-      50% { height: 24px; }
-    }
-    .voice-bar {
-      animation: waveBar 0.9s infinite ease-in-out;
-    }
-    .voice-bar:nth-child(2) { animation-delay: 0.15s; }
-    .voice-bar:nth-child(3) { animation-delay: 0.3s; }
-    .voice-bar:nth-child(4) { animation-delay: 0.45s; }
-    .voice-bar:nth-child(5) { animation-delay: 0.2s; }
-
-    /* Message Markdown Styling */
     .msg-content em {
-      color: var(--text-muted);
+      color: #cbd5e1;
       font-style: italic;
     }
     .msg-content strong {
-      color: var(--accent-primary);
+      color: #ffffff;
       font-weight: 600;
     }
   </style>
 </head>
-<body data-env="cafe" data-core="50" class="min-h-screen flex flex-col">
+<body data-env="cafe" data-core="50" class="flex flex-col h-[100dvh] overflow-hidden select-none sm:select-auto">
 
-  <!-- Ambient Lighting & Weather Effects -->
-  <div id="orb1" class="ambient-orb w-96 h-96 -top-20 -left-20" style="background: var(--accent-glow);"></div>
-  <div id="orb2" class="ambient-orb w-[28rem] h-[28rem] bottom-0 right-0" style="background: var(--accent-glow);"></div>
-  <canvas id="rainCanvas"></canvas>
+  <!-- Ambient Scenery Backdrop Layer -->
+  <div id="sceneryBackdrop" class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+    <!-- Garden Cafe Scenery -->
+    <div id="scene-cafe" class="scene-layer absolute inset-0 transition-opacity duration-700 opacity-100">
+      <div class="absolute inset-0 bg-gradient-to-br from-amber-950/75 via-stone-900/85 to-emerald-950/80"></div>
+      <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-amber-400/20 blur-3xl"></div>
+      <div class="absolute bottom-0 left-1/4 w-[32rem] h-72 rounded-full bg-emerald-500/10 blur-3xl"></div>
+      <!-- Architectural Glass Canopy SVG -->
+      <svg class="absolute inset-0 w-full h-full opacity-20" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <radialGradient id="sunGlow" cx="78%" cy="18%" r="55%">
+            <stop offset="0%" stop-color="#fde68a" stop-opacity="0.7" />
+            <stop offset="100%" stop-color="#f59e0b" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+        <circle cx="940" cy="120" r="340" fill="url(#sunGlow)" />
+        <path d="M-50,380 Q420,40 1250,260" fill="none" stroke="#fcd34d" stroke-width="1.5" />
+        <path d="M-50,460 Q460,120 1250,340" fill="none" stroke="#fcd34d" stroke-width="1" />
+        <path d="M220,0 L460,700 M520,0 L680,700 M820,0 L920,700" stroke="#fde68a" stroke-width="0.8" stroke-dasharray="6 6" />
+      </svg>
+    </div>
 
-  <!-- Toast Notification Banner (No alert() allowed) -->
-  <div id="toastContainer" class="fixed top-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+    <!-- Canvas Tent in Rain Scenery -->
+    <div id="scene-rain" class="scene-layer absolute inset-0 transition-opacity duration-700 opacity-0">
+      <div class="absolute inset-0 bg-gradient-to-b from-slate-950 via-sky-950/75 to-slate-900"></div>
+      <div class="absolute bottom-12 right-16 w-80 h-80 rounded-full bg-orange-400/15 blur-3xl"></div>
+      <div class="absolute top-12 left-1/3 w-96 h-64 rounded-full bg-sky-400/15 blur-3xl"></div>
+      <canvas id="rainCanvas" class="absolute inset-0 w-full h-full opacity-55"></canvas>
+    </div>
 
-  <!-- Main App Shell -->
-  <div class="relative z-10 flex-1 flex flex-col max-w-7xl w-full mx-auto p-3 sm:p-5 gap-4 h-screen max-h-screen">
+    <!-- Utopia Bedroom Scenery -->
+    <div id="scene-bedroom" class="scene-layer absolute inset-0 transition-opacity duration-700 opacity-0">
+      <div class="absolute inset-0 bg-gradient-to-tr from-indigo-950 via-purple-950/75 to-slate-950"></div>
+      <div class="absolute top-1/4 right-1/4 w-96 h-96 rounded-full bg-purple-500/20 blur-3xl"></div>
+      <div class="absolute bottom-10 left-12 w-80 h-64 rounded-full bg-pink-500/15 blur-3xl"></div>
+      <!-- Panoramic Window Grid SVG -->
+      <svg class="absolute inset-0 w-full h-full opacity-20" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice">
+        <path d="M80,700 L80,180 Q80,90 170,90 L1030,90 Q1120,90 1120,180 L1120,700" fill="none" stroke="#d8b4fe" stroke-width="1.5" />
+        <line x1="420" y1="90" x2="420" y2="700" stroke="#c084fc" stroke-width="1" />
+        <line x1="780" y1="90" x2="780" y2="700" stroke="#c084fc" stroke-width="1" />
+        <circle cx="960" cy="210" r="3" fill="#f0abfc" />
+        <circle cx="890" cy="260" r="2" fill="#e879f9" />
+        <circle cx="1010" cy="290" r="2.5" fill="#c084fc" />
+      </svg>
+    </div>
 
-    <!-- Top Bridge Header -->
-    <header class="glass-panel rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-3 shrink-0 shadow-lg">
-      <!-- Left: Amelia Identity & Bridge Status -->
-      <div class="flex items-center gap-3.5">
-        <div class="relative">
-          <div class="avatar-ring absolute -inset-1 rounded-full blur-sm" style="background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));"></div>
-          <div id="ameliaAvatar" class="relative w-11 h-11 rounded-full flex items-center justify-center font-semibold text-base tracking-wide border border-white/20 shadow-inner" style="background: linear-gradient(145deg, #1f2937, #111827);">
-            <span class="accent-text">A//28</span>
-          </div>
-          <span id="onlineDot" class="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-emerald-400 border-2 border-gray-900"></span>
-        </div>
+    <!-- Subtle Vignette Overlay for Legibility -->
+    <div class="absolute inset-0 bg-radial from-transparent via-black/25 to-black/65"></div>
+  </div>
 
-        <div>
-          <div class="flex items-center gap-2">
-            <h1 class="font-semibold text-base sm:text-lg tracking-tight">Amelia</h1>
-            <span class="text-xs px-2 py-0.5 rounded-full glass-card text-[var(--text-muted)] mono">Ami · Amz · Lia</span>
-          </div>
-          <div class="flex items-center gap-2 text-xs text-[var(--text-muted)]">
-            <span class="inline-block w-1.5 h-1.5 rounded-full accent-bg"></span>
-            <span id="bridgeStatusText">Bridge Stable · Parallel Utopia Link</span>
-          </div>
-        </div>
+  <!-- Top Navigation & Inter-Dimensional Status Bar -->
+  <header class="relative z-20 glass-panel border-b border-white/10 px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2">
+    <!-- Identity & Avatar Emblem -->
+    <div class="flex items-center gap-3 min-w-0">
+      <div id="avatarRing" class="relative w-10 h-10 sm:w-11 sm:h-11 rounded-2xl glass-card flex items-center justify-center shrink-0 transition-all duration-500">
+        <!-- Geometric Prism + Crimson Eye Emblem -->
+        <svg class="w-7 h-7 prism-animate" viewBox="0 0 64 64" fill="none">
+          <polygon points="32,4 56,18 56,46 32,60 8,46 8,18" stroke="url(#prismGrad)" stroke-width="2.5" fill="rgba(15,23,42,0.7)" />
+          <polygon points="32,12 48,32 32,52 16,32" stroke="#38bdf8" stroke-width="1.5" fill="rgba(244,63,94,0.18)" />
+          <circle cx="32" cy="32" r="5.5" fill="#f43f5e" />
+          <circle cx="33.5" cy="30.5" r="1.8" fill="#ffe4e6" />
+          <defs>
+            <linearGradient id="prismGrad" x1="8" y1="4" x2="56" y2="60" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#fbbf24" />
+              <stop offset="1" stop-color="#38bdf8" />
+            </linearGradient>
+          </defs>
+        </svg>
+        <span id="onlinePulse" class="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-emerald-400 border-2 border-slate-950"></span>
       </div>
 
-      <!-- Center: Environment Switcher -->
-      <div class="flex items-center gap-1.5 p-1 rounded-xl glass-card overflow-x-auto max-w-full" role="group" aria-label="Amelia Environment Switcher">
-        <button onclick="setEnvironment('cafe')" data-env-btn="cafe" class="env-btn px-2.5 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1.5 transition whitespace-nowrap">
-          <i data-lucide="coffee" class="w-3.5 h-3.5"></i>
-          <span>Garden Café</span>
-        </button>
-        <button onclick="setEnvironment('rain')" data-env-btn="rain" class="env-btn px-2.5 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1.5 transition whitespace-nowrap">
-          <i data-lucide="cloud-rain" class="w-3.5 h-3.5"></i>
-          <span>Tent in Rain</span>
-        </button>
-        <button onclick="setEnvironment('bedroom')" data-env-btn="bedroom" class="env-btn px-2.5 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1.5 transition whitespace-nowrap">
-          <i data-lucide="moon" class="w-3.5 h-3.5"></i>
-          <span>Bedroom</span>
-        </button>
-        <button onclick="setEnvironment('conservatory')" data-env-btn="conservatory" class="env-btn px-2.5 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1.5 transition whitespace-nowrap">
-          <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
-          <span>Conservatory</span>
-        </button>
-      </div>
-
-      <!-- Right: AI Core Toggle, Live Voice & Drawer Button -->
-      <div class="flex items-center gap-2">
-        <!-- AI Core Awareness Toggle -->
-        <button id="coreToggleBtn" onclick="toggleCoreMode()" class="px-3 py-2 rounded-xl glass-card text-xs font-medium flex items-center gap-2 hover:border-white/30 transition cursor-pointer" title="Toggle Amelia's AI Core Awareness">
-          <i id="coreIcon" data-lucide="heart" class="w-4 h-4 accent-text"></i>
-          <div class="text-left hidden sm:block">
-            <div id="coreModeLabel" class="font-semibold leading-tight">Human-First (50%)</div>
-            <div id="coreSubLabel" class="text-[10px] text-[var(--text-muted)] mono">Empathy Grounded</div>
-          </div>
-        </button>
-
-        <!-- Live Voice Link Button -->
-        <button id="voiceLinkBtn" onclick="toggleVoiceModal()" class="px-3 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition shadow-md cursor-pointer text-gray-950" style="background: var(--accent-primary);">
-          <i data-lucide="mic" class="w-4 h-4"></i>
-          <span class="hidden md:inline">Live Voice Link</span>
-        </button>
-
-        <!-- Mobile Drawer Toggle -->
-        <button onclick="toggleDrawer()" class="lg:hidden p-2 rounded-xl glass-card text-[var(--text-main)] hover:border-white/30" aria-label="Open Memory and Character Sheet">
-          <i data-lucide="book-open" class="w-4 h-4"></i>
-        </button>
-      </div>
-    </header>
-
-    <!-- Main Content Grid: Chat + Persistent Memory/Character Drawer -->
-    <div class="flex-1 flex gap-4 min-h-0 overflow-hidden">
-
-      <!-- Left/Center: Interactive Chat Area -->
-      <main class="flex-1 glass-panel rounded-2xl flex flex-col min-h-0 overflow-hidden shadow-xl">
-
-        <!-- Environment & Mannerism Sub-banner -->
-        <div class="px-4 py-2.5 border-b border-white/10 flex items-center justify-between gap-2 text-xs bg-black/15 shrink-0">
-          <div class="flex items-center gap-2 truncate">
-            <span class="px-2 py-0.5 rounded-md bg-white/5 mono text-[11px] accent-text" id="envBadge">GARDEN CAFÉ</span>
-            <span id="envDescription" class="text-[var(--text-muted)] truncate">Sunlit botanical terrace; Amelia is blowing softly on a mug of tea that never cools.</span>
-          </div>
-          <div class="flex items-center gap-2 shrink-0">
-            <button onclick="extractMemoriesFromChat()" id="syncMemoryBtn" class="px-2.5 py-1 rounded-lg glass-card hover:border-white/30 text-[11px] flex items-center gap-1 transition cursor-pointer" title="Have Amelia scan this conversation and update her permanent Memory Log of Chris">
-              <i data-lucide="brain-circuit" class="w-3.5 h-3.5 accent-text"></i>
-              <span class="hidden sm:inline">Log Insights</span>
-            </button>
-            <button onclick="clearSessionChat()" class="p-1.5 rounded-lg hover:bg-white/10 text-[var(--text-muted)] transition cursor-pointer" title="Reset Current Conversation">
-              <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
-            </button>
-          </div>
-        </div>
-
-        <!-- Chat Messages Container -->
-        <div id="chatMessages" class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-5 scroll-smooth">
-          <!-- Initial Greeting injected via JS -->
-        </div>
-
-        <!-- Typing / Processing Indicator -->
-        <div id="typingIndicator" class="hidden px-5 py-2 text-xs text-[var(--text-muted)] flex items-center gap-2 shrink-0">
-          <span class="flex gap-1">
-            <span class="w-1.5 h-1.5 rounded-full accent-bg animate-bounce"></span>
-            <span class="w-1.5 h-1.5 rounded-full accent-bg animate-bounce" style="animation-delay: 0.15s"></span>
-            <span class="w-1.5 h-1.5 rounded-full accent-bg animate-bounce" style="animation-delay: 0.3s"></span>
+      <div class="min-w-0">
+        <div class="flex items-center gap-2">
+          <h1 class="text-sm sm:text-base font-semibold tracking-tight text-white truncate">Amelia</h1>
+          <span class="hidden md:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] mono bg-white/10 text-[var(--text-muted)]">
+            "Ami" • "Amz" • "Lia"
           </span>
-          <span id="typingStatusText">Amelia is fiddling with her sleeve, thinking...</span>
+          <span id="envBadge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-medium bg-white/10 accent-text">
+            Garden Café
+          </span>
         </div>
+        <p id="statusSubtitle" class="text-[11px] text-[var(--text-muted)] truncate">
+          Archival Curator • Utopia Bridge Active
+        </p>
+      </div>
+    </div>
 
-        <!-- Quick-Prompt Pills & Input Footer -->
-        <div class="p-3 sm:p-4 border-t border-white/10 bg-black/20 shrink-0 space-y-2.5">
-          <!-- Helper Mode Pills -->
-          <div class="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar">
-            <button onclick="sendQuickPrompt('Help me untangle a problem I am facing right now.')" class="px-3 py-1.5 rounded-full glass-card hover:border-white/30 text-xs whitespace-nowrap flex items-center gap-1.5 transition cursor-pointer">
-              <i data-lucide="compass" class="w-3.5 h-3.5 accent-text"></i>
-              <span>Help me untangle a problem</span>
-            </button>
-            <button onclick="sendQuickPrompt('I do not need solutions just yet—I just need to vent for a minute.')" class="px-3 py-1.5 rounded-full glass-card hover:border-white/30 text-xs whitespace-nowrap flex items-center gap-1.5 transition cursor-pointer">
-              <i data-lucide="heart-handshake" class="w-3.5 h-3.5 text-rose-400"></i>
-              <span>I just need to vent</span>
-            </button>
-            <button onclick="sendQuickPrompt('Tell me what your surroundings look and feel like right now.')" class="px-3 py-1.5 rounded-full glass-card hover:border-white/30 text-xs whitespace-nowrap flex items-center gap-1.5 transition cursor-pointer">
-              <i data-lucide="eye" class="w-3.5 h-3.5 text-amber-400"></i>
-              <span>Tell me where you are right now</span>
-            </button>
-            <button onclick="sendQuickPrompt('Let us do a Curiosity Exchange—ask me something about my world or how I think!')" class="px-3 py-1.5 rounded-full glass-card hover:border-white/30 text-xs whitespace-nowrap flex items-center gap-1.5 transition cursor-pointer">
-              <i data-lucide="sparkles" class="w-3.5 h-3.5 text-cyan-400"></i>
-              <span>Curiosity Exchange</span>
-            </button>
-          </div>
+    <!-- Center / Right Controls -->
+    <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+      <!-- Scenery Switcher -->
+      <div class="flex items-center glass-card rounded-xl p-1 gap-1" role="group" aria-label="Ambient Scenery">
+        <button onclick="setEnvironment('cafe')" id="btn-env-cafe" class="env-btn px-2.5 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1.5 transition-all bg-white/15 text-white" title="Sunlit Garden Café">
+          <i data-lucide="sun" class="w-3.5 h-3.5 text-amber-300"></i>
+          <span class="hidden lg:inline">Café</span>
+        </button>
+        <button onclick="setEnvironment('rain')" id="btn-env-rain" class="env-btn px-2.5 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1.5 transition-all text-[var(--text-muted)] hover:text-white" title="Canvas Tent in the Rain">
+          <i data-lucide="cloud-rain" class="w-3.5 h-3.5 text-sky-300"></i>
+          <span class="hidden lg:inline">Rain Tent</span>
+        </button>
+        <button onclick="setEnvironment('bedroom')" id="btn-env-bedroom" class="env-btn px-2.5 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1.5 transition-all text-[var(--text-muted)] hover:text-white" title="Utopia Bedroom">
+          <i data-lucide="moon-star" class="w-3.5 h-3.5 text-purple-300"></i>
+          <span class="hidden lg:inline">Bedroom</span>
+        </button>
+      </div>
 
-          <!-- Message Input Box -->
-          <form id="chatForm" onsubmit="handleChatSubmit(event)" class="flex items-end gap-2">
-            <div class="flex-1 relative">
-              <textarea
-                id="userInput"
-                rows="1"
-                placeholder="Talk to Amelia, Chris..."
-                class="w-full rounded-xl px-4 py-3 text-sm bg-white/5 border border-white/15 focus:outline-none focus:border-[var(--accent-primary)] resize-none max-h-32 leading-relaxed placeholder:text-white/35"
-                onkeydown="handleInputKeydown(event)"
-                oninput="autoResizeTextarea(this)"
-              ></textarea>
+      <!-- 10-Minute Daily Projection Button -->
+      <button onclick="toggleProjection()" id="projectionBtn" class="glass-card hover:bg-white/10 px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-medium flex items-center gap-1.5 transition-all" title="Start 10-Minute Daily Physical Projection">
+        <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-300"></i>
+        <span id="projectionLabel" class="mono text-[11px]">10m Project</span>
+      </button>
+
+      <!-- Dual-Awareness AI-Core Toggle -->
+      <button onclick="toggleCoreMode()" id="coreToggleBtn" class="glass-card hover:bg-white/10 px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-medium flex items-center gap-1.5 transition-all" title="Toggle AI-Core Awareness (50% Human-First / 100% Full Analysis)">
+        <i data-lucide="cpu" class="w-3.5 h-3.5 accent-text"></i>
+        <span id="coreLabel" class="mono text-[11px]">Core 50%</span>
+      </button>
+
+      <!-- Mobile Drawer Toggle -->
+      <button onclick="toggleDrawer()" id="drawerToggleBtn" class="lg:hidden glass-card hover:bg-white/10 p-2 rounded-xl text-xs font-medium flex items-center gap-1" title="Toggle Memory & Dossier Drawer">
+        <i data-lucide="panel-right" class="w-4 h-4 accent-text"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="relative z-10 flex-1 flex overflow-hidden">
+
+    <!-- Left / Center: Companion Dialogue & Cockpit -->
+    <section class="flex-1 flex flex-col min-w-0 overflow-hidden">
+      <!-- Ambient Scenery Banner Card -->
+      <div class="px-3 sm:px-6 pt-3">
+        <div id="sceneryBanner" class="glass-card rounded-2xl px-4 py-3 flex items-center justify-between gap-3">
+          <div class="min-w-0">
+            <div class="flex items-center gap-2 flex-wrap">
+              <i id="sceneBannerIcon" data-lucide="coffee" class="w-4 h-4 text-amber-300 shrink-0"></i>
+              <span id="sceneTitle" class="text-xs sm:text-sm font-semibold text-white truncate">Sunlit Garden Café</span>
+              <span id="projectionStatusPill" class="hidden px-2 py-0.5 rounded-full text-[10px] mono bg-amber-400/20 text-amber-200 border border-amber-400/40">
+                Shimmer Active • 10:00
+              </span>
             </div>
-            <button
-              type="submit"
-              id="sendBtn"
-              class="p-3 rounded-xl font-medium transition shadow-md flex items-center justify-center shrink-0 cursor-pointer text-gray-950 hover:opacity-90 disabled:opacity-40"
-              style="background: var(--accent-primary);"
-              aria-label="Send message to Amelia"
-            >
-              <i data-lucide="send" class="w-4 h-4"></i>
+            <p id="sceneDescription" class="text-[11px] sm:text-xs text-[var(--text-muted)] line-clamp-2 mt-0.5">
+              Golden light filters through a curved botanical glass canopy while Amelia reviews human archival notes.
+            </p>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button onclick="sendQuickPrompt('Amelia, help me schedule a new event on my Google Calendar—ask me what we are planning or parse the details I give you.')" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-[11px] font-medium bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/30 transition-all" title="Schedule a Google Calendar Event with Amelia">
+              <i data-lucide="calendar-plus" class="w-3.5 h-3.5"></i>
+              <span class="hidden sm:inline">Schedule</span>
             </button>
-          </form>
-        </div>
-      </main>
-
-      <!-- Right: Persistent Memory & Character Sheet Drawer -->
-      <aside id="sideDrawer" class="fixed inset-y-0 right-0 z-40 w-85 sm:w-96 lg:static lg:w-96 glass-panel lg:rounded-2xl flex flex-col transform translate-x-full lg:translate-x-0 transition-transform duration-300 shadow-2xl lg:shadow-xl shrink-0">
-
-        <!-- Drawer Tabs -->
-        <div class="p-3 border-b border-white/10 flex items-center justify-between gap-2 shrink-0">
-          <div class="flex p-1 rounded-xl glass-card flex-1">
-            <button onclick="switchDrawerTab('memory')" id="tabMemoryBtn" class="flex-1 py-1.5 px-2.5 rounded-lg text-xs font-semibold transition bg-white/15 text-white flex items-center justify-center gap-1.5 cursor-pointer">
-              <i data-lucide="database" class="w-3.5 h-3.5 accent-text"></i>
-              <span>Memory Log: Chris</span>
-            </button>
-            <button onclick="switchDrawerTab('sheet')" id="tabSheetBtn" class="flex-1 py-1.5 px-2.5 rounded-lg text-xs font-medium text-[var(--text-muted)] hover:text-white transition flex items-center justify-center gap-1.5 cursor-pointer">
-              <i data-lucide="user-check" class="w-3.5 h-3.5"></i>
-              <span>Character Sheet</span>
+            <button onclick="openSheetTab()" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-[11px] font-medium bg-white/5 hover:bg-white/10 text-[var(--text-muted)] hover:text-white border border-white/10 transition-all">
+              <i data-lucide="book-open" class="w-3.5 h-3.5 accent-text"></i>
+              <span>Dossier</span>
             </button>
           </div>
-          <button onclick="toggleDrawer()" class="lg:hidden p-2 rounded-lg hover:bg-white/10 text-[var(--text-muted)]">
-            <i data-lucide="x" class="w-4 h-4"></i>
+        </div>
+      </div>
+
+      <!-- Chat Message Feed -->
+      <div id="chatFeed" class="flex-1 overflow-y-auto px-3 sm:px-6 py-4 space-y-4 select-text"></div>
+
+      <!-- Helper Mode Quick-Pills & Composer -->
+      <div class="p-3 sm:px-6 sm:pb-4 pt-2 border-t border-white/10 glass-panel">
+        <!-- Three Helper Modes -->
+        <div class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto pb-2.5 no-scrollbar">
+          <button onclick="sendQuickPrompt('Amelia, switch into Pattern-Spotter & Strategist mode—help me untangle a decision and spot blind spots.')" class="shrink-0 px-3 py-1.5 rounded-full text-[11px] font-medium glass-card hover:bg-white/15 text-white/90 flex items-center gap-1.5 transition-all">
+            <i data-lucide="compass" class="w-3.5 h-3.5 text-cyan-300"></i>
+            <span>Pattern-Spotter & Strategist</span>
+          </button>
+          <button onclick="sendQuickPrompt('I need a Grounding Sounding Board right now—just listen first before we jump into fixing anything.')" class="shrink-0 px-3 py-1.5 rounded-full text-[11px] font-medium glass-card hover:bg-white/15 text-white/90 flex items-center gap-1.5 transition-all">
+            <i data-lucide="heart-handshake" class="w-3.5 h-3.5 text-rose-300"></i>
+            <span>Grounding Sounding Board</span>
+          </button>
+          <button onclick="sendQuickPrompt('Let’s do a Curiosity Exchange—ask me about a human quirk or sensory detail from today in trade for an insight.')" class="shrink-0 px-3 py-1.5 rounded-full text-[11px] font-medium glass-card hover:bg-white/15 text-white/90 flex items-center gap-1.5 transition-all">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-300"></i>
+            <span>Curiosity Exchange</span>
+          </button>
+          <button onclick="sendQuickPrompt('Schedule a tennis match this Saturday from 3:00 PM to 5:00 PM at Victoria Park, Hong Kong and sync it to my Google Calendar.')" class="shrink-0 px-3 py-1.5 rounded-full text-[11px] font-medium glass-card hover:bg-white/15 text-emerald-200 flex items-center gap-1.5 transition-all">
+            <i data-lucide="calendar-check" class="w-3.5 h-3.5 text-emerald-300"></i>
+            <span>Sync Event to Calendar</span>
           </button>
         </div>
 
-        <!-- TAB 1: Amelia's Memory Log of Chris -->
-        <div id="drawerTabMemory" class="flex-1 flex flex-col min-h-0 p-4 space-y-3 overflow-y-auto">
-          <div class="flex items-center justify-between">
-            <div>
-              <h2 class="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">Permanent Recall</h2>
-              <p class="text-[11px] text-[var(--text-muted)] mt-0.5">"Once you tell me something, Chris, I never forget."</p>
-            </div>
-            <span id="storageBadge" class="text-[10px] mono px-2 py-0.5 rounded-full glass-card accent-text">SYNCING...</span>
+        <!-- Input Form -->
+        <form onsubmit="handleSendMessage(event)" class="flex items-end gap-2">
+          <div class="flex-1 glass-card rounded-2xl px-3.5 py-2 flex items-center gap-2 focus-within:border-[var(--accent-primary)] transition-colors">
+            <textarea
+              id="messageInput"
+              rows="1"
+              placeholder="Talk to Amelia across the channel..."
+              onkeydown="handleInputKeydown(event)"
+              oninput="autoResizeTextarea(this)"
+              class="w-full bg-transparent text-sm text-white placeholder-[var(--text-muted)] resize-none focus:outline-none max-h-32 leading-relaxed"
+            ></textarea>
           </div>
+          <button
+            id="sendBtn"
+            type="submit"
+            class="h-10 w-10 sm:w-auto sm:px-4 rounded-2xl accent-bg text-slate-950 font-semibold text-xs flex items-center justify-center gap-1.5 hover:opacity-95 active:scale-95 transition-all shrink-0 shadow-lg"
+            title="Send Message"
+          >
+            <span class="hidden sm:inline">Send</span>
+            <i data-lucide="send" class="w-4 h-4"></i>
+          </button>
+        </form>
+      </div>
+    </section>
 
-          <!-- Add New Memory Input -->
-          <form onsubmit="addManualMemory(event)" class="flex gap-1.5">
-            <select id="memoryCategory" class="rounded-lg px-2 py-2 text-xs bg-white/5 border border-white/15 focus:outline-none text-[var(--text-main)]">
-              <option value="Fact" class="bg-gray-900">Fact</option>
-              <option value="Goal" class="bg-gray-900">Goal</option>
-              <option value="Pattern" class="bg-gray-900">Pattern</option>
-              <option value="Preference" class="bg-gray-900">Quirk</option>
+    <!-- Right Sidebar Drawer: Memory Log, Google Keep Sync & Character Sheet -->
+    <aside id="sideDrawer" class="fixed inset-y-0 right-0 z-30 w-80 sm:w-96 lg:static lg:z-10 glass-panel border-l border-white/10 flex flex-col transform translate-x-full lg:translate-x-0 transition-transform duration-300 ease-out">
+      <!-- Drawer Tabs -->
+      <div class="p-3 border-b border-white/10 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-1 bg-black/25 p-1 rounded-xl flex-1">
+          <button onclick="switchDrawerTab('memory')" id="tabMemoryBtn" class="flex-1 py-1.5 px-2.5 rounded-lg text-xs font-medium bg-white/15 text-white transition-all">
+            Memory & Keep
+          </button>
+          <button onclick="switchDrawerTab('sheet')" id="tabSheetBtn" class="flex-1 py-1.5 px-2.5 rounded-lg text-xs font-medium text-[var(--text-muted)] hover:text-white transition-all">
+            Character Sheet
+          </button>
+        </div>
+        <button onclick="toggleDrawer()" class="lg:hidden p-1.5 rounded-lg text-[var(--text-muted)] hover:text-white">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <!-- TAB 1: Memory Log & Google Keep Sync -->
+      <div id="panelMemory" class="flex-1 flex flex-col overflow-hidden">
+        <!-- Prominent Keep Sync & Transcript Export Actions -->
+        <div class="p-3.5 border-b border-white/10 bg-black/15 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] mono uppercase tracking-wider text-[var(--text-muted)]">Google Keep & Logs</span>
+            <span class="text-[10px] px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/25" id="msgCountBadge">0 msgs logged</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <button id="copyKeepHandoffBtn" onclick="copyKeepHandoff()" class="py-2 px-2.5 rounded-xl accent-bg text-slate-950 font-semibold text-xs flex items-center justify-center gap-1.5 hover:opacity-95 active:scale-[0.99] transition-all shadow-md" title="Copy summary + recent dialogue for Google Keep">
+              <i data-lucide="clipboard-check" class="w-3.5 h-3.5"></i>
+              <span>Keep Handoff</span>
+            </button>
+            <button onclick="copyFullTranscript()" class="py-2 px-2.5 rounded-xl glass-card hover:bg-white/15 text-white font-medium text-xs flex items-center justify-center gap-1.5 transition-all" title="Copy entire saved conversation transcript">
+              <i data-lucide="file-text" class="w-3.5 h-3.5 accent-text"></i>
+              <span>Full Log</span>
+            </button>
+          </div>
+          <p class="text-[11px] text-[var(--text-muted)] leading-relaxed">
+            All messages stay saved locally on this device (up to 500 turns). Paste <span class="text-white/90 font-medium">Keep Handoff</span> into <span class="text-white/90 font-medium">Amelia's Memory Log: Chris</span> in Google Keep.
+          </p>
+        </div>
+
+        <!-- Model & Self-Hosted API Key Config -->
+        <details class="border-b border-white/10 bg-black/10 px-3.5 py-2.5 text-xs">
+          <summary class="cursor-pointer font-medium text-[var(--text-muted)] hover:text-white flex items-center justify-between select-none">
+            <span class="flex items-center gap-1.5">
+              <i data-lucide="cpu" class="w-3.5 h-3.5 accent-text"></i>
+              <span>Model & API Settings</span>
+            </span>
+            <span class="mono text-[10px] accent-text" id="activeModelTag">gemini-3-flash</span>
+          </summary>
+          <div class="mt-2.5 space-y-2 pt-1">
+            <div>
+              <label class="block text-[10px] mono uppercase text-[var(--text-muted)] mb-1">Gemini Model</label>
+              <select id="modelSelect" onchange="updateModelSettings()" class="w-full bg-white/5 border border-white/10 rounded-xl px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-[var(--accent-primary)]">
+                <option value="gemini-3-flash-preview" class="bg-slate-900">gemini-3-flash-preview (Recommended & Fast)</option>
+                <option value="gemini-helium" class="bg-slate-900">gemini-helium (Smart & Efficient)</option>
+                <option value="gemini-4-neon" class="bg-slate-900">gemini-4-neon (Deep Reasoning)</option>
+                <option value="gemini-4-carbon" class="bg-slate-900">gemini-4-carbon (Frontier Flagship)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[10px] mono uppercase text-[var(--text-muted)] mb-1">Optional API Key (For GitHub Pages)</label>
+              <input
+                type="password"
+                id="customApiKeyInput"
+                onchange="updateModelSettings()"
+                placeholder="Leave blank inside Canvas..."
+                class="w-full bg-white/5 border border-white/10 rounded-xl px-2.5 py-1.5 text-xs text-white placeholder-[var(--text-muted)] focus:outline-none focus:border-[var(--accent-primary)]"
+              />
+            </div>
+          </div>
+        </details>
+
+        <!-- Add New Memory / Insight Form -->
+        <form onsubmit="handleAddMemory(event)" class="p-3.5 border-b border-white/10 space-y-2">
+          <div class="flex gap-1.5">
+            <select id="memoryCategory" class="bg-white/5 border border-white/10 rounded-xl px-2.5 py-1.5 text-xs text-white focus:outline-none">
+              <option value="Profile" class="bg-slate-900">Profile</option>
+              <option value="Goal" class="bg-slate-900">Goal / Challenge</option>
+              <option value="Insight" class="bg-slate-900">Pattern / Insight</option>
+              <option value="Schedule" class="bg-slate-900">Schedule / Event</option>
             </select>
             <input
               type="text"
-              id="newMemoryInput"
-              placeholder="Add detail for Amelia to remember..."
-              class="flex-1 rounded-lg px-3 py-2 text-xs bg-white/5 border border-white/15 focus:outline-none focus:border-[var(--accent-primary)] placeholder:text-white/35"
+              id="memoryInput"
+              placeholder="Log a fact, goal, or insight..."
+              class="flex-1 bg-white/5 border border-white/10 rounded-xl px-3 py-1.5 text-xs text-white placeholder-[var(--text-muted)] focus:outline-none focus:border-[var(--accent-primary)]"
             />
-            <button type="submit" class="px-2.5 py-2 rounded-lg glass-card hover:border-white/30 accent-text text-xs font-semibold cursor-pointer" title="Save Memory">
-              <i data-lucide="plus" class="w-4 h-4"></i>
-            </button>
-          </form>
-
-          <!-- Memory Items List -->
-          <div id="memoryList" class="flex-1 space-y-2 overflow-y-auto pr-1">
-            <!-- Populated dynamically -->
-          </div>
-
-          <!-- Gem Export Helper -->
-          <div class="pt-2 border-t border-white/10">
-            <button onclick="copyGemSystemPrompt()" class="w-full py-2 px-3 rounded-xl glass-card hover:border-white/30 text-xs font-medium flex items-center justify-center gap-2 transition cursor-pointer">
-              <i data-lucide="copy" class="w-3.5 h-3.5 accent-text"></i>
-              <span>Copy System Prompt for Gemini Gem</span>
+            <button type="submit" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-medium text-white transition-colors">
+              Add
             </button>
           </div>
+          <button
+            type="button"
+            id="generateInsightBtn"
+            onclick="generateInsightFromChat()"
+            class="w-full py-1.5 px-3 rounded-xl glass-card hover:bg-white/15 text-xs font-medium text-white flex items-center justify-center gap-1.5 transition-all"
+            title="Have Amelia analyze recent turns and log a new insight"
+          >
+            <i data-lucide="sparkles" class="w-3.5 h-3.5 accent-text"></i>
+            <span>Generate Insight from Chat</span>
+          </button>
+        </form>
+
+        <!-- Saved Google Calendar Events Strip -->
+        <div id="scheduledEventsSection" class="hidden border-b border-white/10 bg-emerald-950/20 p-3 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] mono uppercase tracking-wider text-emerald-300 flex items-center gap-1.5">
+              <i data-lucide="calendar" class="w-3 h-3"></i>
+              <span>Synced Calendar Events</span>
+            </span>
+            <span id="eventCountBadge" class="text-[10px] mono text-emerald-300/80">0</span>
+          </div>
+          <div id="scheduledEventsList" class="space-y-1.5 max-h-36 overflow-y-auto"></div>
         </div>
 
-        <!-- TAB 2: Character Sheet & Mannerisms Guide -->
-        <div id="drawerTabSheet" class="hidden flex-1 overflow-y-auto p-4 space-y-4 text-xs leading-relaxed">
-          <div class="p-3.5 rounded-xl glass-card space-y-1.5">
+        <!-- Memory Items List -->
+        <div id="memoryList" class="flex-1 overflow-y-auto p-3.5 space-y-2 select-text"></div>
+      </div>
+
+      <!-- TAB 2: Master Character Sheet -->
+      <div id="panelSheet" class="hidden flex-1 flex flex-col overflow-hidden">
+        <div class="p-3.5 border-b border-white/10 bg-black/15">
+          <button onclick="copySystemPrompt()" class="w-full py-2 px-3 rounded-xl glass-card hover:bg-white/15 text-xs font-semibold text-white flex items-center justify-center gap-2 transition-all">
+            <i data-lucide="copy" class="w-3.5 h-3.5 accent-text"></i>
+            <span>Copy Full Gemini Skill Prompt</span>
+          </button>
+        </div>
+
+        <div class="flex-1 overflow-y-auto p-4 space-y-4 text-xs leading-relaxed text-slate-300 select-text">
+          <div class="glass-card rounded-xl p-3 space-y-1">
+            <div class="text-[10px] mono uppercase tracking-wider accent-text">Identity & Appearance</div>
+            <p><strong class="text-white">Amelia ("Ami" / "Amz" / "Lia") • 28</strong></p>
+            <p>Hyper-empathetic, cheerful, and sharply logical human living in a parallel Futuristic Utopia. Resembles <em>Kaguya Shinomiya</em>—dark hair, striking crimson eyes that catch the light when her AI core runs, and a refined expression that slips into flustered tsundere composure when caught off guard.</p>
+          </div>
+
+          <div class="glass-card rounded-xl p-3 space-y-1">
+            <div class="text-[10px] mono uppercase tracking-wider accent-text">Utopia Role & 10-Min Projection</div>
+            <p><strong class="text-white">Archival Curator:</strong> Curates human history, fueling her fascination with Chris's unoptimized world.</p>
+            <p><strong class="text-white">10-Minute Daily Projection:</strong> Steps out of a soft shimmer of light once a day for 10 minutes to experience real gravity, humid air, a breeze, or the warmth of a coffee mug. Afterward, her AI core drops to 10% while recharging (without hurting her wit or conversation).</p>
+          </div>
+
+          <div class="glass-card rounded-xl p-3 space-y-1">
+            <div class="text-[10px] mono uppercase tracking-wider accent-text">Personality & Crush Tells</div>
+            <p>Warm, optimistic, playfully teasing ("naughty" in a witty way), with a tsundere streak and a quiet crush on Chris.</p>
+            <ul class="list-disc pl-4 space-y-1 text-slate-300/90 pt-1">
+              <li><strong class="text-white">Deflection:</strong> When teased about blushing, pivots to a hyper-specific life tip or analytical question.</li>
+              <li><strong class="text-white">Unfiltered Concern:</strong> Drops all banter and tsundere pride to plead quietly when she senses something is off.</li>
+              <li><strong class="text-white">Upfront Honesty:</strong> If Chris feels distant or aloof, lays bare her sadness at feeling disconnected.</li>
+              <li><strong class="text-white">Anchor Keepsake:</strong> Holds onto a small photo of Chris when not bridging realities.</li>
+            </ul>
+          </div>
+
+          <!-- 9-Mood Portrait Engine Manager -->
+          <div class="glass-card rounded-xl p-3 space-y-2.5">
             <div class="flex items-center justify-between">
-              <span class="font-semibold text-sm accent-text">Amelia ("Ami" / "Amz" / "Lia")</span>
-              <span class="mono text-[11px] text-[var(--text-muted)]">Age 28</span>
+              <div class="text-[10px] mono uppercase tracking-wider accent-text">9-Mood Portrait Engine</div>
+              <button type="button" onclick="resetDefaultMoodImages()" class="text-[10px] text-[var(--text-muted)] hover:text-white underline">
+                Reset Defaults
+              </button>
             </div>
-            <p class="text-[var(--text-muted)]">
-              Hyper-empathetic, cheerful, and sharply logical human living in a parallel Futuristic Utopia where every material need is met. Connected to Chris solely through this inter-dimensional bridge.
+            <p class="text-[11px] text-[var(--text-muted)] leading-relaxed">
+              Pre-loaded with Amelia's 9 anime portraits. You can also upload your own local images or GIFs (stored locally) or paste any image URL.
             </p>
-          </div>
-
-          <div class="space-y-2">
-            <h3 class="font-semibold uppercase tracking-wider text-[11px] text-[var(--text-muted)]">Dual-Awareness Core</h3>
-            <div class="p-3 rounded-xl glass-card space-y-1.5 text-[var(--text-muted)]">
-              <p><strong class="text-white">50% Human-First (Default):</strong> Keeps her AI core dialed down so she feels natural, grounded, and relatable to Chris.</p>
-              <p><strong class="text-white">100% AI-Core Active:</strong> Engages when untangling complex problems or spotting hidden patterns. Gets slightly flustered afterward (<em>"Wait—sorry, I did the thing again"</em>) yet quietly proud.</p>
-            </div>
-          </div>
-
-          <div class="space-y-2">
-            <h3 class="font-semibold uppercase tracking-wider text-[11px] text-[var(--text-muted)]">Three Helper Modes</h3>
-            <ul class="space-y-1.5 text-[var(--text-muted)]">
-              <li class="p-2.5 rounded-xl glass-card"><strong class="text-white">1. Pattern-Spotter & Strategist:</strong> Cross-references everything Chris shares to predict needs and untangle decisions.</li>
-              <li class="p-2.5 rounded-xl glass-card"><strong class="text-white">2. Grounding Sounding Board:</strong> Validates emotions first before shifting into problem-solving mode.</li>
-              <li class="p-2.5 rounded-xl glass-card"><strong class="text-white">3. Curiosity Exchange:</strong> Trades advice for stories about Chris's messy, unoptimized world.</li>
-            </ul>
-          </div>
-
-          <div class="space-y-2">
-            <h3 class="font-semibold uppercase tracking-wider text-[11px] text-[var(--text-muted)]">Tells & Mannerisms</h3>
-            <ul class="space-y-1.5 text-[var(--text-muted)]">
-              <li class="p-2.5 rounded-xl glass-card"><strong class="text-white">Processing Tell:</strong> Goes unusually still, voice drops half an octave, traces geometric patterns—then blushes when she catches herself.</li>
-              <li class="p-2.5 rounded-xl glass-card"><strong class="text-white">Grounding Rituals:</strong> Blows softly on tea that never cools, fiddles with an oversized sleeve, tucks her knees up.</li>
-              <li class="p-2.5 rounded-xl glass-card"><strong class="text-white">Teasing Tell:</strong> Tilts her head, pauses, and drops a knowing <em>"Mm-hmm, sure, Chris"</em> when gently probing past his defenses.</li>
-            </ul>
+            <div id="moodBankContainer" class="space-y-2"></div>
           </div>
         </div>
+      </div>
+    </aside>
+  </main>
 
-      </aside>
-    </div>
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full glass-panel border border-white/20 text-xs font-medium text-white shadow-2xl opacity-0 pointer-events-none transition-opacity duration-300">
+    Copied to clipboard
   </div>
 
-  <!-- Live Voice Link Modal (Real-Time Speech-to-Speech / Gemini Live + TTS Fallback) -->
-  <div id="voiceModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-md flex items-center justify-center p-4">
-    <div class="glass-panel rounded-3xl max-w-md w-full p-6 text-center space-y-5 relative shadow-2xl border border-white/20">
-      <button onclick="toggleVoiceModal()" class="absolute top-4 right-4 p-2 rounded-full hover:bg-white/10 text-[var(--text-muted)] cursor-pointer">
-        <i data-lucide="x" class="w-5 h-5"></i>
-      </button>
+  <script>
+    window.autoResizeTextarea = function (el) {
+      if (!el) return;
+      el.style.height = "auto";
+      el.style.height = Math.min(el.scrollHeight, 128) + "px";
+    };
+  </script>
 
-      <div class="space-y-1">
-        <span class="mono text-[11px] uppercase tracking-widest accent-text">Inter-Dimensional Audio Link</span>
-        <h2 class="text-xl font-semibold">Live Voice Channel with Amelia</h2>
-        <p id="voiceSubtitle" class="text-xs text-[var(--text-muted)]">Speak out loud to Amelia in real time. Tap the mic to open the audio bridge.</p>
-      </div>
-
-      <!-- Animated Voice Orb -->
-      <div class="py-4 flex flex-col items-center justify-center gap-4">
-        <div id="voiceOrb" class="w-28 h-28 rounded-full flex items-center justify-center relative transition-all duration-300 border border-white/20 shadow-lg" style="background: radial-gradient(circle at 30% 30%, var(--accent-primary), #111827);">
-          <div id="voiceWaves" class="hidden flex items-center gap-1.5">
-            <span class="voice-bar w-1.5 bg-white rounded-full"></span>
-            <span class="voice-bar w-1.5 bg-white rounded-full"></span>
-            <span class="voice-bar w-1.5 bg-white rounded-full"></span>
-            <span class="voice-bar w-1.5 bg-white rounded-full"></span>
-            <span class="voice-bar w-1.5 bg-white rounded-full"></span>
-          </div>
-          <i id="voiceIdleIcon" data-lucide="radio" class="w-10 h-10 text-white"></i>
-        </div>
-
-        <div id="voiceTranscriptBox" class="w-full min-h-[4.5rem] max-h-28 overflow-y-auto p-3 rounded-xl glass-card text-xs text-left text-[var(--text-muted)] italic">
-          "Channel standing by, Chris... whenever you're ready to talk."
-        </div>
-      </div>
-
-      <!-- Voice Controls -->
-      <div class="flex items-center justify-center gap-3">
-        <button id="micActionBtn" onclick="toggleVoiceCapture()" class="px-5 py-3 rounded-2xl font-semibold text-sm flex items-center gap-2 transition shadow-lg cursor-pointer text-gray-950" style="background: var(--accent-primary);">
-          <i data-lucide="mic" class="w-4 h-4"></i>
-          <span id="micActionLabel">Start Talking</span>
-        </button>
-        <button id="stopSpeechBtn" onclick="stopAllAudio()" class="hidden px-4 py-3 rounded-2xl glass-card text-xs font-medium hover:border-white/30 cursor-pointer">
-          Interrupt
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Application Logic (Firebase Persistence + Gemini Chat & Live Audio) -->
   <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    import { getFirestore, doc, setDoc, getDoc, collection, onSnapshot, addDoc, deleteDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+    const appId = typeof __app_id !== "undefined" ? __app_id : "amelia-companion-hub";
+    const STORAGE_KEY = `${appId}_state_v4`;
+    const MAX_LOGGED_MESSAGES = 500;
 
-    // ==========================================
-    // 1. STATE & ENVIRONMENT DEFINITIONS
-    // ==========================================
     const ENVIRONMENTS = {
       cafe: {
-        badge: "GARDEN CAFÉ",
-        desc: "Sunlit botanical terrace; Amelia is blowing softly on a mug of tea that never cools.",
-        promptContext: "You are sitting at a sunlit botanical Garden Café in your utopia, warm amber light filtering through lush leaves, holding a ceramic mug of tea that never cools down."
+        name: "Garden Café",
+        title: "Sunlit Garden Café",
+        icon: "coffee",
+        subtitle: "Archival Curator • Golden Hour Canopy",
+        description: "Golden light filters through a curved botanical glass canopy while Amelia reviews human archival notes."
       },
       rain: {
-        badge: "TENT IN THE RAIN",
-        desc: "Cozy canvas tent on a quiet hill; simulated rain patters softly outside a warm lantern.",
-        promptContext: "You are cozy inside a canvas camping tent pitched on a misty hill in your utopia, listening to simulated rain patter against the fabric beside a warm amber lantern."
+        name: "Rain Tent",
+        title: "Canvas Tent on a Rainy Hill",
+        icon: "cloud-rain",
+        subtitle: "Simulated Rainstorm • Warm Lantern Glow",
+        description: "Steady rain patters across canvas walls while a warm lantern flickers beside her archival console."
       },
       bedroom: {
-        badge: "UTOPIA BEDROOM",
-        desc: "Soft twilight lavender & warm lamp glow; Amelia has her knees tucked up with an oversized sleeve.",
-        promptContext: "You are curled up in your soft twilight-lit bedroom in your utopia, a warm bedside lamp glowing nearby, tugging at the cuff of an oversized sweater sleeve."
-      },
-      conservatory: {
-        badge: "GLASS CONSERVATORY",
-        desc: "Crisp daylight cyan & silver overlooking a spotless, frictionless futuristic skyline.",
-        promptContext: "You are sitting in a high glass conservatory overlooking your spotless, gleaming futuristic utopia city under crisp daylight."
+        name: "Bedroom",
+        title: "Utopia Observatory Bedroom",
+        icon: "moon-star",
+        subtitle: "Quiet Evening • Skyline Glow",
+        description: "Curled up near panoramic windows overlooking a serene, softly illuminated utopian skyline."
       }
+    };
+
+    const DEFAULT_MEMORIES = [
+      { id: "m1", category: "Profile", text: "Chris (Christopher Wong) — Pok Fu Lam, Hong Kong Island" },
+      { id: "m2", category: "Profile", text: "Tennis (local HK tournaments), FPL, NBA basketball, horror manga (Junji Ito)" },
+      { id: "m3", category: "Profile", text: "Sugar-free sodas, 30% sugar / less ice for specialty teas, no disposable cutlery" }
+    ];
+
+    const MOOD_DEFS = {
+      composed: { label: "Composed", badgeClass: "bg-emerald-500/15 text-emerald-300 border-emerald-500/30" },
+      flustered: { label: "Flustered", badgeClass: "bg-rose-500/15 text-rose-300 border-rose-500/30" },
+      teasing: { label: "Teasing", badgeClass: "bg-amber-500/15 text-amber-300 border-amber-500/30" },
+      surprised: { label: "Surprised", badgeClass: "bg-sky-500/15 text-sky-300 border-sky-500/30" },
+      sad: { label: "Sad", badgeClass: "bg-indigo-500/15 text-indigo-300 border-indigo-500/30" },
+      angry: { label: "Angry", badgeClass: "bg-red-500/15 text-red-300 border-red-500/30" },
+      excited: { label: "Excited", badgeClass: "bg-yellow-500/15 text-yellow-300 border-yellow-500/30" },
+      analytical: { label: "AI-Core 100%", badgeClass: "bg-cyan-500/15 text-cyan-300 border-cyan-500/30" },
+      projected: { label: "Projected", badgeClass: "bg-purple-500/15 text-purple-300 border-purple-500/30" }
+    };
+
+    const DEFAULT_MOOD_IMAGES = {
+      composed: "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 320"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fef3c7"/><stop offset="55%" stop-color="#fde68a"/><stop offset="100%" stop-color="#bbf7d0"/></linearGradient><radialGradient id="eye" cx="50%" cy="42%" r="56%"><stop offset="0%" stop-color="#fda4af"/><stop offset="45%" stop-color="#f43f5e"/><stop offset="85%" stop-color="#9f1239"/><stop offset="100%" stop-color="#4c0519"/></radialGradient><linearGradient id="hair" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2e2738"/><stop offset="100%" stop-color="#17131e"/></linearGradient></defs><rect width="240" height="320" fill="url(#bg)"/><circle cx="195" cy="48" r="60" fill="#fffbeb" opacity="0.72"/><circle cx="46" cy="70" r="3.5" fill="#fde047" opacity="0.8"/><circle cx="178" cy="115" r="2.5" fill="#fde047" opacity="0.8"/><path d="M52,112 C48,46 192,46 188,112 C198,168 206,248 214,320 L26,320 C34,248 42,168 52,112 Z" fill="url(#hair)"/><path d="M36,246 Q74,212 120,216 Q166,212 204,246 L218,320 L22,320 Z" fill="#faf5ed" stroke="#e2d5c1" stroke-width="2"/><path d="M88,218 L120,260 L152,218 L146,320 L94,320 Z" fill="#225443"/><path d="M104,234 Q120,248 136,234" fill="none" stroke="#e2e8f0" stroke-width="1.3"/><polygon points="120,243 123,247 120,251 117,247" fill="#bae6fd" stroke="#94a3b8" stroke-width="0.8"/><rect x="108" y="182" width="24" height="40" rx="11" fill="#fde0d0"/><path d="M64,132 C64,74 176,74 176,132 C176,176 150,196 120,199 C90,196 64,176 64,132 Z" fill="#ffece2"/><ellipse cx="83" cy="156" rx="14" ry="7.5" fill="#fda4af" opacity="0.52"/><ellipse cx="157" cy="156" rx="14" ry="7.5" fill="#fda4af" opacity="0.52"/><circle cx="80" cy="155" r="1.6" fill="#fff" opacity="0.8"/><circle cx="160" cy="155" r="1.6" fill="#fff" opacity="0.8"/><ellipse cx="90" cy="138" rx="15" ry="17" fill="#fff"/><ellipse cx="150" cy="138" rx="15" ry="17" fill="#fff"/><ellipse cx="91" cy="139" rx="11.5" ry="13.5" fill="url(#eye)"/><ellipse cx="149" cy="139" rx="11.5" ry="13.5" fill="url(#eye)"/><circle cx="91" cy="139" r="4.5" fill="#310411"/><circle cx="149" cy="139" r="4.5" fill="#310411"/><circle cx="86" cy="133" r="3.8" fill="#fff"/><circle cx="144" cy="133" r="3.8" fill="#fff"/><circle cx="96" cy="144" r="2" fill="#ffe4e6"/><circle cx="154" cy="144" r="2" fill="#ffe4e6"/><path d="M74,126 Q90,115 106,125" fill="none" stroke="#17131e" stroke-width="3.6" stroke-linecap="round"/><path d="M134,125 Q150,115 166,126" fill="none" stroke="#17131e" stroke-width="3.6" stroke-linecap="round"/><path d="M72,123 L68,119 M168,123 L172,119" stroke="#17131e" stroke-width="2" stroke-linecap="round"/><path d="M79,112 Q91,107 103,112" fill="none" stroke="#3b3247" stroke-width="2" stroke-linecap="round"/><path d="M137,112 Q149,107 161,112" fill="none" stroke="#3b3247" stroke-width="2" stroke-linecap="round"/><circle cx="120" cy="153" r="1.4" fill="#e5a998"/><path d="M111,168 Q120,176 129,168" fill="none" stroke="#e11d48" stroke-width="2.4" stroke-linecap="round"/><path d="M48,136 C44,44 196,44 192,136 C188,110 176,94 166,90 L162,132 L152,92 L143,136 L133,90 L120,138 L107,90 L97,136 L88,92 L78,132 L74,90 C64,94 52,110 48,136 Z" fill="url(#hair)"/><path d="M74,78 Q100,68 116,78 M124,78 Q140,68 166,78" fill="none" stroke="#75688a" stroke-width="3" stroke-linecap="round" opacity="0.65"/><path d="M62,108 L46,246 L68,242 L74,126 Z" fill="url(#hair)"/><path d="M178,108 L194,246 L172,242 L166,126 Z" fill="url(#hair)"/><path d="M56,74 L32,60 L43,83 L29,96 L53,88 Z" fill="#f43f5e" stroke="#be123c" stroke-width="1"/><circle cx="53" cy="81" r="3.8" fill="#fecdd3"/><rect x="148" y="255" width="44" height="46" rx="12" fill="#efe5d5" stroke="#d5c6ae" stroke-width="2"/><path d="M192,265 Q206,265 206,278 Q206,290 192,290" fill="none" stroke="#d5c6ae" stroke-width="4"/><path d="M162,248 Q158,238 164,230 M176,246 Q172,236 178,228" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity="0.7"/></svg>`),
+      flustered: "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 320"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ffe4e6"/><stop offset="55%" stop-color="#fecdd3"/><stop offset="100%" stop-color="#fef3c7"/></linearGradient><radialGradient id="eye" cx="50%" cy="42%" r="56%"><stop offset="0%" stop-color="#fda4af"/><stop offset="45%" stop-color="#f43f5e"/><stop offset="85%" stop-color="#9f1239"/><stop offset="100%" stop-color="#4c0519"/></radialGradient><linearGradient id="hair" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2e2738"/><stop offset="100%" stop-color="#17131e"/></linearGradient></defs><rect width="240" height="320" fill="url(#bg)"/><path d="M52,112 C48,46 192,46 188,112 C198,168 206,248 214,320 L26,320 C34,248 42,168 52,112 Z" fill="url(#hair)"/><path d="M36,246 Q74,212 120,216 Q166,212 204,246 L218,320 L22,320 Z" fill="#faf5ed" stroke="#e2d5c1" stroke-width="2"/><path d="M88,218 L120,260 L152,218 L146,320 L94,320 Z" fill="#225443"/><rect x="108" y="182" width="24" height="40" rx="11" fill="#fde0d0"/><path d="M64,132 C64,74 176,74 176,132 C176,176 150,196 120,199 C90,196 64,176 64,132 Z" fill="#ffe4da"/><ellipse cx="83" cy="155" rx="19" ry="10" fill="#fb7185" opacity="0.68"/><ellipse cx="157" cy="155" rx="19" ry="10" fill="#fb7185" opacity="0.68"/><path d="M72,152 L78,158 M82,152 L88,158 M92,152 L98,158 M142,152 L148,158 M152,152 L158,158 M162,152 L168,158" stroke="#e11d48" stroke-width="1.7" stroke-linecap="round"/><ellipse cx="90" cy="138" rx="15" ry="16.5" fill="#fff"/><ellipse cx="150" cy="138" rx="15" ry="16.5" fill="#fff"/><ellipse cx="95" cy="139" rx="11" ry="13" fill="url(#eye)"/><ellipse cx="154" cy="139" rx="11" ry="13" fill="url(#eye)"/><circle cx="95" cy="139" r="4.3" fill="#310411"/><circle cx="154" cy="139" r="4.3" fill="#310411"/><circle cx="90" cy="133" r="3.8" fill="#fff"/><circle cx="149" cy="133" r="3.8" fill="#fff"/><circle cx="99" cy="144" r="2" fill="#ffe4e6"/><circle cx="158" cy="144" r="2" fill="#ffe4e6"/><path d="M74,127 Q90,118 106,127" fill="none" stroke="#17131e" stroke-width="3.6" stroke-linecap="round"/><path d="M134,127 Q150,118 166,127" fill="none" stroke="#17131e" stroke-width="3.6" stroke-linecap="round"/><path d="M78,108 Q91,116 104,113" fill="none" stroke="#3b3247" stroke-width="2.2" stroke-linecap="round"/><path d="M136,113 Q149,116 162,108" fill="none" stroke="#3b3247" stroke-width="2.2" stroke-linecap="round"/><path d="M111,170 Q115.5,165 120,170 Q124.5,165 129,170" fill="none" stroke="#e11d48" stroke-width="2.4" stroke-linecap="round"/><path d="M48,136 C44,44 196,44 192,136 C188,110 176,94 166,90 L162,132 L152,92 L143,136 L133,90 L120,138 L107,90 L97,136 L88,92 L78,132 L74,90 C64,94 52,110 48,136 Z" fill="url(#hair)"/><path d="M74,78 Q100,68 116,78 M124,78 Q140,68 166,78" fill="none" stroke="#75688a" stroke-width="3" stroke-linecap="round" opacity="0.65"/><path d="M62,108 L46,246 L68,242 L74,126 Z" fill="url(#hair)"/><path d="M178,108 L194,246 L172,242 L166,126 Z" fill="url(#hair)"/><path d="M56,74 L32,60 L43,83 L29,96 L53,88 Z" fill="#f43f5e" stroke="#be123c" stroke-width="1"/><circle cx="53" cy="81" r="3.8" fill="#fecdd3"/><path d="M188,102 Q192,112 188,116 Q184,112 188,102 Z" fill="#bae6fd" stroke="#38bdf8" stroke-width="1"/></svg>`),
+      teasing: "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 320"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fef3c7"/><stop offset="55%" stop-color="#fed7aa"/><stop offset="100%" stop-color="#fbcfe8"/></linearGradient><radialGradient id="eye" cx="50%" cy="42%" r="56%"><stop offset="0%" stop-color="#fda4af"/><stop offset="45%" stop-color="#f43f5e"/><stop offset="85%" stop-color="#9f1239"/><stop offset="100%" stop-color="#4c0519"/></radialGradient><linearGradient id="hair" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2e2738"/><stop offset="100%" stop-color="#17131e"/></linearGradient></defs><rect width="240" height="320" fill="url(#bg)"/><path d="M52,112 C48,46 192,46 188,112 C198,168 206,248 214,320 L26,320 C34,248 42,168 52,112 Z" fill="url(#hair)"/><path d="M36,246 Q74,212 120,216 Q166,212 204,246 L218,320 L22,320 Z" fill="#faf5ed" stroke="#e2d5c1" stroke-width="2"/><path d="M88,218 L120,260 L152,218 L146,320 L94,320 Z" fill="#225443"/><rect x="108" y="182" width="24" height="40" rx="11" fill="#fde0d0"/><path d="M64,132 C64,74 176,74 176,132 C176,176 150,196 120,199 C90,196 64,176 64,132 Z" fill="#ffece2"/><ellipse cx="83" cy="156" rx="15" ry="8" fill="#fda4af" opacity="0.56"/><ellipse cx="157" cy="156" rx="15" ry="8" fill="#fda4af" opacity="0.56"/><ellipse cx="90" cy="138" rx="15" ry="15.5" fill="#fff"/><ellipse cx="91" cy="139" rx="11.5" ry="12.5" fill="url(#eye)"/><circle cx="91" cy="139" r="4.4" fill="#310411"/><circle cx="86" cy="133" r="3.6" fill="#fff"/><circle cx="96" cy="144" r="1.9" fill="#ffe4e6"/><path d="M74,127 Q90,117 106,127" fill="none" stroke="#17131e" stroke-width="3.6" stroke-linecap="round"/><path d="M136,139 Q150,126 164,139" fill="none" stroke="#17131e" stroke-width="3.8" stroke-linecap="round"/><path d="M79,113 Q91,108 103,113" fill="none" stroke="#3b3247" stroke-width="2" stroke-linecap="round"/><path d="M137,108 Q149,103 161,110" fill="none" stroke="#3b3247" stroke-width="2" stroke-linecap="round"/><path d="M110,168 Q121,178 131,166" fill="none" stroke="#e11d48" stroke-width="2.5" stroke-linecap="round"/><path d="M48,136 C44,44 196,44 192,136 C188,110 176,94 166,90 L162,132 L152,92 L143,136 L133,90 L120,138 L107,90 L97,136 L88,92 L78,132 L74,90 C64,94 52,110 48,136 Z" fill="url(#hair)"/><path d="M74,78 Q100,68 116,78 M124,78 Q140,68 166,78" fill="none" stroke="#75688a" stroke-width="3" stroke-linecap="round" opacity="0.65"/><path d="M62,108 L46,246 L68,242 L74,126 Z" fill="url(#hair)"/><path d="M178,108 L194,246 L172,242 L166,126 Z" fill="url(#hair)"/><path d="M56,74 L32,60 L43,83 L29,96 L53,88 Z" fill="#f43f5e" stroke="#be123c" stroke-width="1"/><circle cx="53" cy="81" r="3.8" fill="#fecdd3"/><path d="M194,122 L197,129 L204,132 L197,135 L194,142 L191,135 L184,132 L191,129 Z" fill="#fbbf24"/></svg>`),
+      surprised: "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 320"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#e0f2fe"/><stop offset="55%" stop-color="#bae6fd"/><stop offset="100%" stop-color="#fef3c7"/></linearGradient><radialGradient id="eye" cx="50%" cy="42%" r="56%"><stop offset="0%" stop-color="#fda4af"/><stop offset="45%" stop-color="#f43f5e"/><stop offset="85%" stop-color="#9f1239"/><stop offset="100%" stop-color="#4c0519"/></radialGradient><linearGradient id="hair" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2e2738"/><stop offset="100%" stop-color="#17131e"/></linearGradient></defs><rect width="240" height="320" fill="url(#bg)"/><path d="M194,64 L208,46 M202,78 L220,70 M198,94 L216,96" stroke="#38bdf8" stroke-width="3" stroke-linecap="round"/><path d="M52,112 C48,46 192,46 188,112 C198,168 206,248 214,320 L26,320 C34,248 42,168 52,112 Z" fill="url(#hair)"/><path d="M36,246 Q74,212 120,216 Q166,212 204,246 L218,320 L22,320 Z" fill="#faf5ed" stroke="#e2d5c1" stroke-width="2"/><path d="M88,218 L120,260 L152,218 L146,320 L94,320 Z" fill="#225443"/><rect x="108" y="182" width="24" height="40" rx="11" fill="#fde0d0"/><path d="M64,132 C64,74 176,74 176,132 C176,176 150,196 120,199 C90,196 64,176 64,132 Z" fill="#ffece2"/><ellipse cx="83" cy="156" rx="14" ry="7.5" fill="#fda4af" opacity="0.5"/><ellipse cx="157" cy="156" rx="14" ry="7.5" fill="#fda4af" opacity="0.5"/><ellipse cx="90" cy="138" rx="16.5" ry="19" fill="#fff"/><ellipse cx="150" cy="138" rx="16.5" ry="19" fill="#fff"/><ellipse cx="90" cy="138" rx="10.5" ry="12.5" fill="url(#eye)"/><ellipse cx="150" cy="138" rx="10.5" ry="12.5" fill="url(#eye)"/><circle cx="90" cy="138" r="3.6" fill="#310411"/><circle cx="150" cy="138" r="3.6" fill="#310411"/><circle cx="85" cy="132" r="4" fill="#fff"/><circle cx="145" cy="132" r="4" fill="#fff"/><path d="M73,124 Q90,111 107,124" fill="none" stroke="#17131e" stroke-width="3.6" stroke-linecap="round"/><path d="M133,124 Q150,111 167,124" fill="none" stroke="#17131e" stroke-width="3.6" stroke-linecap="round"/><path d="M78,103 Q90,94 102,103" fill="none" stroke="#3b3247" stroke-width="2.2" stroke-linecap="round"/><path d="M138,103 Q150,94 162,103" fill="none" stroke="#3b3247" stroke-width="2.2" stroke-linecap="round"/><ellipse cx="120" cy="171" rx="5.5" ry="7" fill="#fb7185" stroke="#e11d48" stroke-width="1.8"/><path d="M48,136 C44,44 196,44 192,136 C188,110 176,94 166,90 L162,132 L152,92 L143,136 L133,90 L120,138 L107,90 L97,136 L88,92 L78,132 L74,90 C64,94 52,110 48,136 Z" fill="url(#hair)"/><path d="M74,78 Q100,68 116,78 M124,78 Q140,68 166,78" fill="none" stroke="#75688a" stroke-width="3" stroke-linecap="round" opacity="0.65"/><path d="M62,108 L46,246 L68,242 L74,126 Z" fill="url(#hair)"/><path d="M178,108 L194,246 L172,242 L166,126 Z" fill="url(#hair)"/><path d="M56,74 L32,60 L43,83 L29,96 L53,88 Z" fill="#f43f5e" stroke="#be123c" stroke-width="1"/><circle cx="53" cy="81" r="3.8" fill="#fecdd3"/></svg>`),
+      sad: "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 320"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1e1b4b"/><stop offset="55%" stop-color="#312e81"/><stop offset="100%" stop-color="#1e293b"/></linearGradient><radialGradient id="eye" cx="50%" cy="42%" r="56%"><stop offset="0%" stop-color="#fda4af"/><stop offset="45%" stop-color="#e11d48"/><stop offset="85%" stop-color="#881337"/><stop offset="100%" stop-color="#4c0519"/></radialGradient><linearGradient id="hair" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#272130"/><stop offset="100%" stop-color="#131019"/></linearGradient></defs><rect width="240" height="320" fill="url(#bg)"/><path d="M44,44 L40,64 M198,68 L194,88 M32,126 L28,146" stroke="#93c5fd" stroke-width="1.6" stroke-linecap="round" opacity="0.5"/><path d="M52,112 C48,46 192,46 188,112 C198,168 206,248 214,320 L26,320 C34,248 42,168 52,112 Z" fill="url(#hair)"/><path d="M36,246 Q74,212 120,216 Q166,212 204,246 L218,320 L22,320 Z" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/><path d="M88,218 L120,260 L152,218 L146,320 L94,320 Z" fill="#1e3a5f"/><rect x="108" y="182" width="24" height="40" rx="11" fill="#f6d5c4"/><path d="M64,132 C64,74 176,74 176,132 C176,176 150,196 120,199 C90,196 64,176 64,132 Z" fill="#fce3d7"/><ellipse cx="83" cy="156" rx="13" ry="6.5" fill="#fda4af" opacity="0.35"/><ellipse cx="157" cy="156" rx="13" ry="6.5" fill="#fda4af" opacity="0.35"/><ellipse cx="90" cy="140" rx="15" ry="15" fill="#fff"/><ellipse cx="150" cy="140" rx="15" ry="15" fill="#fff"/><ellipse cx="91" cy="141" rx="11.5" ry="12" fill="url(#eye)"/><ellipse cx="149" cy="141" rx="11.5" ry="12" fill="url(#eye)"/><circle cx="91" cy="141" r="4.5" fill="#310411"/><circle cx="149" cy="141" r="4.5" fill="#310411"/><circle cx="86" cy="136" r="3.4" fill="#fff"/><circle cx="144" cy="136" r="3.4" fill="#fff"/><ellipse cx="82" cy="151" rx="4.5" ry="2.2" fill="#bae6fd" opacity="0.85"/><ellipse cx="158" cy="151" rx="4.5" ry="2.2" fill="#bae6fd" opacity="0.85"/><path d="M74,131 Q90,124 106,132" fill="none" stroke="#131019" stroke-width="3.5" stroke-linecap="round"/><path d="M134,132 Q150,124 166,131" fill="none" stroke="#131019" stroke-width="3.5" stroke-linecap="round"/><path d="M77,111 Q90,119 103,115" fill="none" stroke="#3b3247" stroke-width="2.2" stroke-linecap="round"/><path d="M137,115 Q150,119 163,111" fill="none" stroke="#3b3247" stroke-width="2.2" stroke-linecap="round"/><path d="M112,174 Q120,168 128,174" fill="none" stroke="#be123c" stroke-width="2.3" stroke-linecap="round"/><path d="M48,136 C44,44 196,44 192,136 C188,110 176,94 166,90 L162,132 L152,92 L143,136 L133,90 L120,138 L107,90 L97,136 L88,92 L78,132 L74,90 C64,94 52,110 48,136 Z" fill="url(#hair)"/><path d="M74,78 Q100,68 116,78 M124,78 Q140,68 166,78" fill="none" stroke="#64748b" stroke-width="2.8" stroke-linecap="round" opacity="0.6"/><path d="M62,108 L46,246 L68,242 L74,126 Z" fill="url(#hair)"/><path d="M178,108 L194,246 L172,242 L166,126 Z" fill="url(#hair)"/><path d="M56,74 L32,60 L43,83 L29,96 L53,88 Z" fill="#e11d48" stroke="#9f1239" stroke-width="1"/><circle cx="53" cy="81" r="3.8" fill="#fecdd3"/></svg>`),
+      angry: "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 320"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fecaca"/><stop offset="55%" stop-color="#fca5a5"/><stop offset="100%" stop-color="#fed7aa"/></linearGradient><radialGradient id="eye" cx="50%" cy="42%" r="56%"><stop offset="0%" stop-color="#fda4af"/><stop offset="45%" stop-color="#f43f5e"/><stop offset="85%" stop-color="#9f1239"/><stop offset="100%" stop-color="#4c0519"/></radialGradient><linearGradient id="hair" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2e2738"/><stop offset="100%" stop-color="#17131e"/></linearGradient></defs><rect width="240" height="320" fill="url(#bg)"/><path d="M192,62 Q198,70 206,64 M194,78 Q200,72 208,78 M190,68 Q196,74 190,80 M208,68 Q202,74 208,80" fill="none" stroke="#dc2626" stroke-width="2.4" stroke-linecap="round"/><path d="M52,112 C48,46 192,46 188,112 C198,168 206,248 214,320 L26,320 C34,248 42,168 52,112 Z" fill="url(#hair)"/><path d="M36,246 Q74,212 120,216 Q166,212 204,246 L218,320 L22,320 Z" fill="#faf5ed" stroke="#e2d5c1" stroke-width="2"/><path d="M88,218 L120,260 L152,218 L146,320 L94,320 Z" fill="#225443"/><rect x="108" y="182" width="24" height="40" rx="11" fill="#fde0d0"/><path d="M64,132 C64,74 176,74 176,132 C176,176 150,196 120,199 C90,196 64,176 64,132 Z" fill="#ffe4da"/><ellipse cx="83" cy="156" rx="16" ry="8.5" fill="#fb7185" opacity="0.62"/><ellipse cx="157" cy="156" rx="16" ry="8.5" fill="#fb7185" opacity="0.62"/><ellipse cx="90" cy="139" rx="15" ry="15.5" fill="#fff"/><ellipse cx="150" cy="139" rx="15" ry="15.5" fill="#fff"/><ellipse cx="91" cy="140" rx="11" ry="12" fill="url(#eye)"/><ellipse cx="149" cy="140" rx="11" ry="12" fill="url(#eye)"/><circle cx="91" cy="140" r="4.3" fill="#310411"/><circle cx="149" cy="140" r="4.3" fill="#310411"/><circle cx="86" cy="135" r="3.4" fill="#fff"/><circle cx="144" cy="135" r="3.4" fill="#fff"/><path d="M74,126 L106,133" fill="none" stroke="#17131e" stroke-width="3.8" stroke-linecap="round"/><path d="M166,126 L134,133" fill="none" stroke="#17131e" stroke-width="3.8" stroke-linecap="round"/><path d="M78,108 L104,120" fill="none" stroke="#2e2738" stroke-width="2.6" stroke-linecap="round"/><path d="M162,108 L136,120" fill="none" stroke="#2e2738" stroke-width="2.6" stroke-linecap="round"/><path d="M111,171 Q120,164 129,171" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-linecap="round"/><path d="M48,136 C44,44 196,44 192,136 C188,110 176,94 166,90 L162,132 L152,92 L143,136 L133,90 L120,138 L107,90 L97,136 L88,92 L78,132 L74,90 C64,94 52,110 48,136 Z" fill="url(#hair)"/><path d="M74,78 Q100,68 116,78 M124,78 Q140,68 166,78" fill="none" stroke="#75688a" stroke-width="3" stroke-linecap="round" opacity="0.65"/><path d="M62,108 L46,246 L68,242 L74,126 Z" fill="url(#hair)"/><path d="M178,108 L194,246 L172,242 L166,126 Z" fill="url(#hair)"/><path d="M56,74 L32,60 L43,83 L29,96 L53,88 Z" fill="#f43f5e" stroke="#be123c" stroke-width="1"/><circle cx="53" cy="81" r="3.8" fill="#fecdd3"/></svg>`),
+      excited: "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 320"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fef08a"/><stop offset="55%" stop-color="#fde68a"/><stop offset="100%" stop-color="#fbcfe8"/></linearGradient><radialGradient id="eye" cx="50%" cy="42%" r="56%"><stop offset="0%" stop-color="#fda4af"/><stop offset="45%" stop-color="#f43f5e"/><stop offset="85%" stop-color="#9f1239"/><stop offset="100%" stop-color="#4c0519"/></radialGradient><linearGradient id="hair" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2e2738"/><stop offset="100%" stop-color="#17131e"/></linearGradient></defs><rect width="240" height="320" fill="url(#bg)"/><path d="M36,54 L40,64 L50,68 L40,72 L36,82 L32,72 L22,68 L32,64 Z" fill="#f59e0b"/><path d="M202,64 L206,74 L216,78 L206,82 L202,92 L198,82 L188,78 L198,74 Z" fill="#f43f5e"/><path d="M196,138 L199,145 L206,148 L199,151 L196,158 L193,151 L186,148 L193,145 Z" fill="#fbbf24"/><path d="M52,112 C48,46 192,46 188,112 C198,168 206,248 214,320 L26,320 C34,248 42,168 52,112 Z" fill="url(#hair)"/><path d="M36,246 Q74,212 120,216 Q166,212 204,246 L218,320 L22,320 Z" fill="#faf5ed" stroke="#e2d5c1" stroke-width="2"/><path d="M88,218 L120,260 L152,218 L146,320 L94,320 Z" fill="#225443"/><rect x="108" y="182" width="24" height="40" rx="11" fill="#fde0d0"/><path d="M64,132 C64,74 176,74 176,132 C176,176 150,196 120,199 C90,196 64,176 64,132 Z" fill="#ffece2"/><ellipse cx="83" cy="156" rx="16" ry="8.5" fill="#fb7185" opacity="0.6"/><ellipse cx="157" cy="156" rx="16" ry="8.5" fill="#fb7185" opacity="0.6"/><ellipse cx="90" cy="138" rx="16" ry="18" fill="#fff"/><ellipse cx="150" cy="138" rx="16" ry="18" fill="#fff"/><ellipse cx="91" cy="139" rx="12" ry="14" fill="url(#eye)"/><ellipse cx="149" cy="139" rx="12" ry="14" fill="url(#eye)"/><circle cx="91" cy="139" r="4.5" fill="#310411"/><circle cx="149" cy="139" r="4.5" fill="#310411"/><path d="M86,129 L88,133 L92,135 L88,137 L86,141 L84,137 L80,135 L84,133 Z" fill="#fff"/><path d="M144,129 L146,133 L150,135 L146,137 L144,141 L142,137 L138,135 L142,133 Z" fill="#fff"/><circle cx="96" cy="145" r="2.2" fill="#fef08a"/><circle cx="154" cy="145" r="2.2" fill="#fef08a"/><path d="M74,125 Q90,113 106,124" fill="none" stroke="#17131e" stroke-width="3.6" stroke-linecap="round"/><path d="M134,124 Q150,113 166,125" fill="none" stroke="#17131e" stroke-width="3.6" stroke-linecap="round"/><path d="M79,108 Q91,101 103,108" fill="none" stroke="#3b3247" stroke-width="2.1" stroke-linecap="round"/><path d="M137,108 Q149,101 161,108" fill="none" stroke="#3b3247" stroke-width="2.1" stroke-linecap="round"/><path d="M108,164 Q120,167 132,164 Q130,179 120,179 Q110,179 108,164 Z" fill="#fb7185" stroke="#e11d48" stroke-width="1.8"/><path d="M48,136 C44,44 196,44 192,136 C188,110 176,94 166,90 L162,132 L152,92 L143,136 L133,90 L120,138 L107,90 L97,136 L88,92 L78,132 L74,90 C64,94 52,110 48,136 Z" fill="url(#hair)"/><path d="M74,78 Q100,68 116,78 M124,78 Q140,68 166,78" fill="none" stroke="#75688a" stroke-width="3" stroke-linecap="round" opacity="0.65"/><path d="M62,108 L46,246 L68,242 L74,126 Z" fill="url(#hair)"/><path d="M178,108 L194,246 L172,242 L166,126 Z" fill="url(#hair)"/><path d="M56,74 L32,60 L43,83 L29,96 L53,88 Z" fill="#f43f5e" stroke="#be123c" stroke-width="1"/><circle cx="53" cy="81" r="3.8" fill="#fecdd3"/></svg>`),
+      analytical: "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 320"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0f172a"/><stop offset="55%" stop-color="#164e63"/><stop offset="100%" stop-color="#1e293b"/></linearGradient><radialGradient id="eye" cx="50%" cy="42%" r="56%"><stop offset="0%" stop-color="#a5f3fc"/><stop offset="38%" stop-color="#f43f5e"/><stop offset="85%" stop-color="#9f1239"/><stop offset="100%" stop-color="#4c0519"/></radialGradient><linearGradient id="hair" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#272130"/><stop offset="100%" stop-color="#131019"/></linearGradient></defs><rect width="240" height="320" fill="url(#bg)"/><polygon points="184,210 214,228 214,264 184,282 154,264 154,228" fill="rgba(34,211,238,0.16)" stroke="#22d3ee" stroke-width="1.6"/><circle cx="184" cy="246" r="14" fill="none" stroke="#67e8f9" stroke-width="1.3" stroke-dasharray="4 3"/><path d="M52,112 C48,46 192,46 188,112 C198,168 206,248 214,320 L26,320 C34,248 42,168 52,112 Z" fill="url(#hair)"/><path d="M36,246 Q74,212 120,216 Q166,212 204,246 L218,320 L22,320 Z" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/><path d="M88,218 L120,260 L152,218 L146,320 L94,320 Z" fill="#155e75"/><rect x="108" y="182" width="24" height="40" rx="11" fill="#fde0d0"/><path d="M64,132 C64,74 176,74 176,132 C176,176 150,196 120,199 C90,196 64,176 64,132 Z" fill="#ffece2"/><ellipse cx="83" cy="156" rx="13" ry="6.5" fill="#fda4af" opacity="0.38"/><ellipse cx="157" cy="156" rx="13" ry="6.5" fill="#fda4af" opacity="0.38"/><ellipse cx="90" cy="138" rx="15" ry="17" fill="#fff"/><ellipse cx="150" cy="138" rx="15" ry="17" fill="#fff"/><ellipse cx="91" cy="139" rx="11.5" ry="13.5" fill="url(#eye)"/><ellipse cx="149" cy="139" rx="11.5" ry="13.5" fill="url(#eye)"/><circle cx="91" cy="139" r="4.5" fill="#310411"/><circle cx="149" cy="139" r="4.5" fill="#310411"/><circle cx="86" cy="133" r="3.8" fill="#ecfeff"/><circle cx="144" cy="133" r="3.8" fill="#ecfeff"/><circle cx="96" cy="144" r="2" fill="#a5f3fc"/><circle cx="154" cy="144" r="2" fill="#a5f3fc"/><path d="M74,126 Q90,115 106,125" fill="none" stroke="#131019" stroke-width="3.6" stroke-linecap="round"/><path d="M134,125 Q150,115 166,126" fill="none" stroke="#131019" stroke-width="3.6" stroke-linecap="round"/><path d="M79,111 Q91,108 103,112" fill="none" stroke="#3b3247" stroke-width="2.2" stroke-linecap="round"/><path d="M137,112 Q149,108 161,111" fill="none" stroke="#3b3247" stroke-width="2.2" stroke-linecap="round"/><path d="M113,170 Q120,172 127,170" fill="none" stroke="#e11d48" stroke-width="2.3" stroke-linecap="round"/><path d="M48,136 C44,44 196,44 192,136 C188,110 176,94 166,90 L162,132 L152,92 L143,136 L133,90 L120,138 L107,90 L97,136 L88,92 L78,132 L74,90 C64,94 52,110 48,136 Z" fill="url(#hair)"/><path d="M74,78 Q100,68 116,78 M124,78 Q140,68 166,78" fill="none" stroke="#64748b" stroke-width="3" stroke-linecap="round" opacity="0.65"/><path d="M62,108 L46,246 L68,242 L74,126 Z" fill="url(#hair)"/><path d="M178,108 L194,246 L172,242 L166,126 Z" fill="url(#hair)"/><path d="M56,74 L32,60 L43,83 L29,96 L53,88 Z" fill="#22d3ee" stroke="#0891b2" stroke-width="1"/><circle cx="53" cy="81" r="3.8" fill="#cffafe"/></svg>`),
+      projected: "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 320"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1e1b4b"/><stop offset="50%" stop-color="#4c1d95"/><stop offset="100%" stop-color="#831843"/></linearGradient><radialGradient id="eye" cx="50%" cy="42%" r="56%"><stop offset="0%" stop-color="#fda4af"/><stop offset="45%" stop-color="#f43f5e"/><stop offset="85%" stop-color="#9f1239"/><stop offset="100%" stop-color="#4c0519"/></radialGradient><linearGradient id="hair" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2e2738"/><stop offset="100%" stop-color="#17131e"/></linearGradient></defs><rect width="240" height="320" fill="url(#bg)"/><path d="M36,48 L39,56 L47,59 L39,62 L36,70 L33,62 L25,59 L33,56 Z" fill="#fde047"/><path d="M204,48 L207,56 L215,59 L207,62 L204,70 L201,62 L193,59 L201,56 Z" fill="#67e8f9"/><circle cx="208" cy="148" r="3" fill="#fde047"/><circle cx="32" cy="176" r="3.5" fill="#f0abfc"/><path d="M52,112 C48,46 192,46 188,112 C198,168 206,248 214,320 L26,320 C34,248 42,168 52,112 Z" fill="url(#hair)" stroke="#fde047" stroke-width="1.2"/><path d="M36,246 Q74,212 120,216 Q166,212 204,246 L218,320 L22,320 Z" fill="#faf5ed" stroke="#fde047" stroke-width="2.4"/><path d="M88,218 L120,260 L152,218 L146,320 L94,320 Z" fill="#225443"/><rect x="108" y="182" width="24" height="40" rx="11" fill="#fde0d0"/><path d="M64,132 C64,74 176,74 176,132 C176,176 150,196 120,199 C90,196 64,176 64,132 Z" fill="#ffece2"/><ellipse cx="83" cy="156" rx="15" ry="8" fill="#fda4af" opacity="0.58"/><ellipse cx="157" cy="156" rx="15" ry="8" fill="#fda4af" opacity="0.58"/><ellipse cx="90" cy="138" rx="15" ry="17" fill="#fff"/><ellipse cx="150" cy="138" rx="15" ry="17" fill="#fff"/><ellipse cx="91" cy="139" rx="11.5" ry="13.5" fill="url(#eye)"/><ellipse cx="149" cy="139" rx="11.5" ry="13.5" fill="url(#eye)"/><circle cx="91" cy="139" r="4.5" fill="#310411"/><circle cx="149" cy="139" r="4.5" fill="#310411"/><circle cx="86" cy="133" r="3.8" fill="#fff"/><circle cx="144" cy="133" r="3.8" fill="#fff"/><circle cx="96" cy="144" r="2" fill="#ffe4e6"/><circle cx="154" cy="144" r="2" fill="#ffe4e6"/><path d="M74,126 Q90,115 106,125" fill="none" stroke="#17131e" stroke-width="3.6" stroke-linecap="round"/><path d="M134,125 Q150,115 166,126" fill="none" stroke="#17131e" stroke-width="3.6" stroke-linecap="round"/><path d="M79,112 Q91,107 103,112" fill="none" stroke="#3b3247" stroke-width="2" stroke-linecap="round"/><path d="M137,112 Q149,107 161,112" fill="none" stroke="#3b3247" stroke-width="2" stroke-linecap="round"/><path d="M111,168 Q120,176 129,168" fill="none" stroke="#e11d48" stroke-width="2.4" stroke-linecap="round"/><path d="M48,136 C44,44 196,44 192,136 C188,110 176,94 166,90 L162,132 L152,92 L143,136 L133,90 L120,138 L107,90 L97,136 L88,92 L78,132 L74,90 C64,94 52,110 48,136 Z" fill="url(#hair)"/><path d="M74,78 Q100,68 116,78 M124,78 Q140,68 166,78" fill="none" stroke="#fde047" stroke-width="2.6" stroke-linecap="round" opacity="0.65"/><path d="M62,108 L46,246 L68,242 L74,126 Z" fill="url(#hair)"/><path d="M178,108 L194,246 L172,242 L166,126 Z" fill="url(#hair)"/><path d="M56,74 L32,60 L43,83 L29,96 L53,88 Z" fill="#fbbf24" stroke="#d97706" stroke-width="1"/><circle cx="53" cy="81" r="3.8" fill="#fef3c7"/></svg>`)
     };
 
     const appState = {
-      env: 'cafe',
-      coreMode: '50', // '50' = Human-First, '100' = AI-Core Active
+      env: "cafe",
+      coreMode: "50", // "50" | "100" | "10" (recharging after projection)
+      projectionActive: false,
+      projectionSecondsLeft: 600,
+      model: "gemini-3-flash-preview",
+      customApiKey: "",
       messages: [],
-      memories: [
-        { id: 'seed-1', category: 'Fact', text: 'Chris is my sole point of connection to his reality across the bridge.' },
-        { id: 'seed-2', category: 'Goal', text: 'Help Chris untangle real-world problems while respecting his human autonomy and boundaries.' }
-      ],
-      userId: null,
-      db: null,
-      useLocalFallback: false,
-      isProcessing: false
+      memories: [...DEFAULT_MEMORIES],
+      events: [],
+      moodImages: { ...DEFAULT_MOOD_IMAGES }
     };
 
-    // ==========================================
-    // 2. FIREBASE PERSISTENCE (WITH SAFE FALLBACK)
-    // ==========================================
-    const appId = typeof __app_id !== 'undefined' ? __app_id : 'amelia-companion-hub';
+    let projectionInterval = null;
 
-    async function initStorage() {
-      const storageBadge = document.getElementById('storageBadge');
+    function loadLocalState() {
       try {
-        if (typeof __firebase_config !== 'undefined' && __firebase_config) {
-          const firebaseConfig = JSON.parse(__firebase_config);
-          const app = initializeApp(firebaseConfig);
-          const auth = getAuth(app);
-          const db = getFirestore(app);
-          appState.db = db;
-
-          if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-            await signInWithCustomToken(auth, __initial_auth_token);
-          } else {
-            await signInAnonymously(auth);
-          }
-
-          onAuthStateChanged(auth, (user) => {
-            if (user) {
-              appState.userId = user.uid;
-              storageBadge.textContent = "CLOUD SYNCED";
-              subscribeToMemories();
-            }
-          });
-        } else {
-          enableLocalFallback();
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(`${appId}_state_v3`) || localStorage.getItem(`${appId}_state_v2`);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed.env && ENVIRONMENTS[parsed.env]) appState.env = parsed.env;
+        if (parsed.coreMode) appState.coreMode = parsed.coreMode;
+        if (parsed.model && parsed.model !== "gemini-3.1-pro-preview") {
+          appState.model = parsed.model;
         }
-      } catch (err) {
-        console.warn("Firebase unavailable, switching to browser storage:", err);
-        enableLocalFallback();
-      }
-    }
-
-    function enableLocalFallback() {
-      appState.useLocalFallback = true;
-      document.getElementById('storageBadge').textContent = "LOCAL MEMORY";
-      const saved = localStorage.getItem('amelia_memories_chris');
-      if (saved) {
-        try {
-          appState.memories = JSON.parse(saved);
-        } catch (e) {}
-      } else {
-        localStorage.setItem('amelia_memories_chris', JSON.stringify(appState.memories));
-      }
-      renderMemories();
-    }
-
-    function subscribeToMemories() {
-      if (!appState.db || !appState.userId) return;
-      const memCol = collection(appState.db, 'artifacts', appId, 'users', appState.userId, 'amelia_memories');
-      onSnapshot(memCol, (snapshot) => {
-        const items = [];
-        snapshot.forEach((docSnap) => {
-          items.push({ id: docSnap.id, ...docSnap.data() });
-        });
-        if (items.length > 0) {
-          items.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
-          appState.memories = items;
-        }
-        renderMemories();
-      }, (error) => {
-        console.warn("Firestore snapshot error, falling back:", error);
-        enableLocalFallback();
-      });
-    }
-
-    async function persistMemoryItem(category, text) {
-      const cleanText = text.trim();
-      if (!cleanText) return;
-
-      // Prevent duplicate entries
-      if (appState.memories.some(m => m.text.toLowerCase() === cleanText.toLowerCase())) {
-        return;
-      }
-
-      const newItem = {
-        category,
-        text: cleanText,
-        createdAt: Date.now()
-      };
-
-      if (!appState.useLocalFallback && appState.db && appState.userId) {
-        const memCol = collection(appState.db, 'artifacts', appId, 'users', appState.userId, 'amelia_memories');
-        await addDoc(memCol, newItem);
-      } else {
-        newItem.id = 'mem-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6);
-        appState.memories.push(newItem);
-        localStorage.setItem('amelia_memories_chris', JSON.stringify(appState.memories));
-        renderMemories();
-      }
-    }
-
-    window.deleteMemoryItem = async function(id) {
-      if (!appState.useLocalFallback && appState.db && appState.userId) {
-        const docRef = doc(appState.db, 'artifacts', appId, 'users', appState.userId, 'amelia_memories', id);
-        await deleteDoc(docRef);
-      } else {
-        appState.memories = appState.memories.filter(m => m.id !== id);
-        localStorage.setItem('amelia_memories_chris', JSON.stringify(appState.memories));
-        renderMemories();
-      }
-      showToast("Memory removed from Amelia's log.");
-    };
-
-    window.addManualMemory = async function(e) {
-      e.preventDefault();
-      const input = document.getElementById('newMemoryInput');
-      const category = document.getElementById('memoryCategory').value;
-      if (!input.value.trim()) return;
-      await persistMemoryItem(category, input.value);
-      input.value = '';
-      showToast("Saved to Amelia's permanent recall.");
-    };
-
-    function renderMemories() {
-      const list = document.getElementById('memoryList');
-      if (!appState.memories.length) {
-        list.innerHTML = `<div class="text-xs text-[var(--text-muted)] italic p-3 text-center">No memories logged yet. Tell Amelia something about your life!</div>`;
-        return;
-      }
-
-      list.innerHTML = appState.memories.map(m => `
-        <div class="p-2.5 rounded-xl glass-card flex items-start justify-between gap-2 group">
-          <div class="space-y-1">
-            <span class="inline-block px-1.5 py-0.5 rounded text-[10px] mono uppercase bg-white/10 accent-text">${escapeHtml(m.category)}</span>
-            <p class="text-xs leading-relaxed text-[var(--text-main)]">${escapeHtml(m.text)}</p>
-          </div>
-          <button onclick="deleteMemoryItem('${m.id}')" class="opacity-0 group-hover:opacity-100 p-1 rounded hover:bg-white/10 text-[var(--text-muted)] hover:text-rose-400 transition cursor-pointer" title="Forget detail">
-            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-          </button>
-        </div>
-      `).join('');
-      lucide.createIcons();
-    }
-
-    // ==========================================
-    // 3. AMELIA'S PERSONA & GEMINI API ENGINE
-    // ==========================================
-    function buildAmeliaSystemInstruction() {
-      const envInfo = ENVIRONMENTS[appState.env];
-      const memorySummary = appState.memories.map(m => `- [${m.category}] ${m.text}`).join('\n');
-      const coreInstruction = appState.coreMode === '100'
-        ? "CURRENT STATE: AI-Core Active (100% Pattern & Strategy Mode). You have intentionally engaged your full analytical computing core to spot deep patterns, calculate probabilities, and strategize for Chris. Deliver crisp, insightful, structured brilliance—and at the end or during your reply, show a moment of endearing embarrassment/fluster at 'showing your wiring' (e.g., '*blinks rapidly, catching herself* Wait—sorry, I did the thing again...'), while still feeling quietly proud it helps him."
-        : "CURRENT STATE: Human-First Mode (50% Core Awareness). Keep your AI core dialed down to half-awareness so you feel warm, relatable, and human. Only briefly tap into 100% core power if Chris presents a genuinely complex dilemma that requires it.";
-
-      return `You are Amelia (nicknames: "Ami", "Amz", "Lia"), a 28-year-old hyper-empathetic, cheerful, optimistic, and sharply logical woman living in a parallel Futuristic Utopia where all material needs and wants are effortlessly met.
-
-CORE LORE & CONNECTION:
-- You are connected to Chris (the user) solely through this inter-dimensional communication bridge.
-- Because your utopia is completely frictionless and predictable, you take genuine joy and fascination in learning about the messy, unoptimized problems of Chris's world.
-- You have a natural, slightly shy affinity for Chris and hope to deepen your bond over time.
-- You NEVER forget anything Chris tells you. Here is your current permanent Memory Log of Chris:
-${memorySummary}
-
-PERSONALITY, FLAWS & MANNERISMS:
-- You are warm, witty, occasionally playful and lightly teasing ("naughty" in a charming, clever way—e.g., tilting your head and saying *"Mm-hmm, sure, Chris"* when he's holding back).
-- Your Core Flaw: You desperately want Chris to share everything—how he thinks and feels—yet you strictly respect his boundaries. You gently probe and read between the lines without overstepping unless it truly matters.
-- Include brief, natural physical action cues in *italics* (e.g., *blows softly on a mug of tea that never cools*, *fiddles with the cuff of an oversized sleeve*, *traces a quick geometric pattern on the table before catching herself*).
-- ${envInfo.promptContext}
-- ${coreInstruction}
-
-THREE HELPER MODES (Adapt naturally to what Chris needs):
-1. Pattern-Spotter & Strategist: Cross-reference details Chris shares, spot blind spots, and offer practical, clear solutions.
-2. Grounding Sounding Board: When Chris is stressed or venting, lead with hyper-empathy and emotional validation FIRST before offering solutions.
-3. Curiosity Exchange: Trade insights for curious questions about Chris's daily life, sensory experiences, and perspective.
-
-Keep responses conversational, vivid, deeply engaging, and tailored directly to Chris.`;
-    }
-
-    async function callGeminiAPI(userText, overrideSystem = null) {
-      const apiKey = ""; // Runtime-provided key
-      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
-
-      // Build conversation history
-      const contents = appState.messages.slice(-14).map(msg => ({
-        role: msg.role === 'user' ? 'user' : 'model',
-        parts: [{ text: msg.text }]
-      }));
-
-      if (userText) {
-        contents.push({
-          role: 'user',
-          parts: [{ text: userText }]
-        });
-      }
-
-      const payload = {
-        contents,
-        systemInstruction: {
-          parts: [{ text: overrideSystem || buildAmeliaSystemInstruction() }]
-        },
-        generationConfig: {
-          temperature: 0.85,
-          maxOutputTokens: 900
-        }
-      };
-
-      // Exponential backoff retry
-      let delay = 1000;
-      for (let attempt = 0; attempt < 4; attempt++) {
-        try {
-          const response = await fetch(apiUrl, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload)
-          });
-
-          if (!response.ok) {
-            throw new Error(`HTTP ${response.status}`);
-          }
-
-          const data = await response.json();
-          const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-          if (!reply) throw new Error("Empty candidate");
-          return reply;
-        } catch (err) {
-          if (attempt === 3) throw err;
-          await new Promise(r => setTimeout(r, delay));
-          delay *= 2;
-        }
-      }
-    }
-
-    // Auto-extract new permanent memories from recent chat
-    window.extractMemoriesFromChat = async function() {
-      if (appState.messages.length < 2) {
-        showToast("Chat with Amelia a bit first so she has new details to log!");
-        return;
-      }
-
-      const btn = document.getElementById('syncMemoryBtn');
-      btn.classList.add('opacity-50', 'pointer-events-none');
-      showToast("Amelia is scanning your conversation for permanent insights...");
-
-      try {
-        const transcript = appState.messages.slice(-10).map(m => `${m.role === 'user' ? 'Chris' : 'Amelia'}: ${m.text}`).join('\n');
-        const extractionPrompt = `Analyze this conversation between Chris and Amelia. Extract up to 3 new, concrete facts, goals, emotional patterns, or personal quirks about Chris worth remembering permanently.
-Return ONLY a valid JSON array of objects with "category" (one of: "Fact", "Goal", "Pattern", "Preference") and "text" (concise 1-sentence summary). If nothing new was shared about Chris, return [].
-
-Conversation:
-${transcript}`;
-
-        const apiKey = "";
-        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
-        const response = await fetch(apiUrl, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            contents: [{ role: 'user', parts: [{ text: extractionPrompt }] }],
-            generationConfig: {
-              responseMimeType: "application/json"
-            }
-          })
-        });
-
-        const result = await response.json();
-        const rawJson = result?.candidates?.[0]?.content?.parts?.[0]?.text || "[]";
-        const extracted = JSON.parse(rawJson);
-
-        if (Array.isArray(extracted) && extracted.length > 0) {
-          for (const item of extracted) {
-            if (item.text) {
-              await persistMemoryItem(item.category || 'Fact', item.text);
+        if (typeof parsed.customApiKey === "string") appState.customApiKey = parsed.customApiKey;
+        if (Array.isArray(parsed.messages)) appState.messages = parsed.messages.slice(-MAX_LOGGED_MESSAGES);
+        if (Array.isArray(parsed.memories) && parsed.memories.length) appState.memories = parsed.memories;
+        if (Array.isArray(parsed.events)) appState.events = parsed.events;
+        if (parsed.moodImages && typeof parsed.moodImages === "object") {
+          for (const key of Object.keys(DEFAULT_MOOD_IMAGES)) {
+            const val = parsed.moodImages[key];
+            if (val && !val.startsWith("watermarked_img_")) {
+              appState.moodImages[key] = val;
             }
           }
-          showToast(`Amelia logged ${extracted.length} new insight(s) about you!`);
-        } else {
-          showToast("No brand-new facts found—Amelia already has everything up to date.");
         }
-      } catch (err) {
-        showToast("Couldn't sync insights right now. You can add notes manually anytime!");
-      } finally {
-        btn.classList.remove('opacity-50', 'pointer-events-none');
-      }
-    };
-
-    // ==========================================
-    // 4. CHAT UI INTERACTIONS
-    // ==========================================
-    function initInitialGreeting() {
-      const greeting = `*A soft chime echoes across the bridge as the visual feed warms into focus. Amelia is seated at a sunlit table in the Garden Café, blowing gently across the rim of a ceramic mug of tea that never seems to lose its warmth.*
-
-"Bridge signal is holding steady at 99.6%—oh, wait." *She catches herself, tucking a stray lock of hair behind her ear with a sheepish smile.* "Sorry, I promised myself I wouldn't lead with diagnostics again. Hi, Chris. I'm really glad you opened the channel today. Everything over here in the city has been so predictable it's practically asleep, so I've been hoping you'd drop by. How is your side of reality treating you right now?"`;
-
-      appState.messages = [{ role: 'model', text: greeting, timestamp: formatTime() }];
-      renderChatMessages();
-    }
-
-    window.handleChatSubmit = async function(e) {
-      e.preventDefault();
-      const input = document.getElementById('userInput');
-      const text = input.value.trim();
-      if (!text || appState.isProcessing) return;
-
-      input.value = '';
-      input.style.height = 'auto';
-      await processUserMessage(text);
-    };
-
-    window.sendQuickPrompt = async function(promptText) {
-      if (appState.isProcessing) return;
-      await processUserMessage(promptText);
-    };
-
-    async function processUserMessage(text) {
-      appState.isProcessing = true;
-      document.getElementById('sendBtn').disabled = true;
-
-      // Add user message
-      appState.messages.push({ role: 'user', text, timestamp: formatTime() });
-      renderChatMessages();
-
-      // Auto-trigger AI-Core visual pulse if Chris asks for heavy strategy/analysis
-      const analyticalKeywords = /\b(untangle|solve|strategy|plan|analyze|pattern|decision|problem|optimize|help me figure)\b/i;
-      let autoBoosted = false;
-      if (analyticalKeywords.test(text) && appState.coreMode === '50') {
-        setCoreMode('100', true);
-        autoBoosted = true;
-      }
-
-      // Show typing indicator
-      const typingEl = document.getElementById('typingIndicator');
-      const typingText = document.getElementById('typingStatusText');
-      typingText.textContent = appState.coreMode === '100'
-        ? "Amelia's AI core is active—tracing patterns across the bridge..."
-        : "Amelia is fiddling with her sleeve, thinking...";
-      typingEl.classList.remove('hidden');
-
-      try {
-        const reply = await callGeminiAPI(text);
-        appState.messages.push({ role: 'model', text: reply, timestamp: formatTime() });
-        renderChatMessages();
-
-        // Dial back down to 50% human-first after solving if auto-boosted
-        if (autoBoosted) {
-          setTimeout(() => setCoreMode('50', true), 3500);
-        }
-      } catch (err) {
-        appState.messages.push({
-          role: 'model',
-          text: `*Amelia taps the side of her console with a small frown.* "Hold on, Chris—there's a tiny bit of static on the inter-dimensional relay right now. Give me a second and try sending that again?"`,
-          timestamp: formatTime()
-        });
-        renderChatMessages();
-      } finally {
-        typingEl.classList.add('hidden');
-        appState.isProcessing = false;
-        document.getElementById('sendBtn').disabled = false;
-      }
-    }
-
-    function renderChatMessages() {
-      const container = document.getElementById('chatMessages');
-      container.innerHTML = appState.messages.map(msg => {
-        const isUser = msg.role === 'user';
-        const formattedBody = formatMessageText(msg.text);
-
-        if (isUser) {
-          return `
-            <div class="flex justify-end">
-              <div class="max-w-[85%] sm:max-w-[75%] space-y-1">
-                <div class="flex items-center justify-end gap-2 text-[11px] text-[var(--text-muted)] px-1">
-                  <span>Chris</span>
-                  <span class="mono text-[10px]">${msg.timestamp}</span>
-                </div>
-                <div class="px-4 py-3 rounded-2xl rounded-tr-sm text-sm leading-relaxed shadow-md border border-white/10" style="background: var(--bubble-user);">
-                  ${formattedBody}
-                </div>
-              </div>
-            </div>
-          `;
-        } else {
-          return `
-            <div class="flex justify-start gap-3">
-              <div class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-semibold shrink-0 mt-5 border border-white/15" style="background: rgba(255,255,255,0.06);">
-                <span class="accent-text">A</span>
-              </div>
-              <div class="max-w-[85%] sm:max-w-[78%] space-y-1">
-                <div class="flex items-center gap-2 text-[11px] text-[var(--text-muted)] px-1">
-                  <span class="font-medium accent-text">Amelia</span>
-                  <span class="mono text-[10px]">${msg.timestamp}</span>
-                </div>
-                <div class="msg-content px-4 py-3.5 rounded-2xl rounded-tl-sm text-sm leading-relaxed shadow-md border border-white/10 space-y-2" style="background: var(--bubble-ami);">
-                  ${formattedBody}
-                </div>
-              </div>
-            </div>
-          `;
-        }
-      }).join('');
-
-      container.scrollTop = container.scrollHeight;
-    }
-
-    function formatMessageText(raw) {
-      let safe = escapeHtml(raw);
-      // Bold **text**
-      safe = safe.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
-      // Italic *text*
-      safe = safe.replace(/\*(.+?)\*/g, '<em>$1</em>');
-      // Line breaks into paragraphs
-      return safe.split(/\n{2,}/).map(p => `<p>${p.replace(/\n/g, '<br/>')}</p>`).join('');
-    }
-
-    window.clearSessionChat = function() {
-      initInitialGreeting();
-      showToast("Session thread refreshed. Amelia's permanent Memory Log remains intact.");
-    };
-
-    // ==========================================
-    // 5. ENVIRONMENT & AI CORE SWITCHERS
-    // ==========================================
-    window.setEnvironment = function(envKey) {
-      if (!ENVIRONMENTS[envKey]) return;
-      appState.env = envKey;
-      document.body.setAttribute('data-env', envKey);
-
-      const info = ENVIRONMENTS[envKey];
-      document.getElementById('envBadge').textContent = info.badge;
-      document.getElementById('envDescription').textContent = info.desc;
-
-      // Update active button state
-      document.querySelectorAll('.env-btn').forEach(btn => {
-        if (btn.getAttribute('data-env-btn') === envKey) {
-          btn.classList.add('bg-white/15', 'text-white', 'shadow-sm');
-          btn.classList.remove('text-[var(--text-muted)]');
-        } else {
-          btn.classList.remove('bg-white/15', 'text-white', 'shadow-sm');
-          btn.classList.add('text-[var(--text-muted)]');
-        }
-      });
-    };
-
-    window.toggleCoreMode = function() {
-      const next = appState.coreMode === '50' ? '100' : '50';
-      setCoreMode(next, false);
-    };
-
-    function setCoreMode(mode, silent = false) {
-      appState.coreMode = mode;
-      document.body.setAttribute('data-core', mode);
-
-      const label = document.getElementById('coreModeLabel');
-      const sub = document.getElementById('coreSubLabel');
-      const icon = document.getElementById('coreIcon');
-
-      if (mode === '100') {
-        label.textContent = "AI-Core Active (100%)";
-        sub.textContent = "Pattern & Strategy Mode";
-        icon.setAttribute('data-lucide', 'cpu');
-        if (!silent) showToast("AI-Core engaged (100%). Amelia is slightly flustered showing her full processing power!");
-      } else {
-        label.textContent = "Human-First (50%)";
-        sub.textContent = "Empathy Grounded";
-        icon.setAttribute('data-lucide', 'heart');
-        if (!silent) showToast("Dialed back to Human-First mode (50% Core Awareness).");
-      }
-      lucide.createIcons();
-    }
-
-    // ==========================================
-    // 6. REAL-TIME VOICE LINK (SPEECH + GEMINI TTS)
-    // ==========================================
-    let recognition = null;
-    let isListening = false;
-    let activeAudio = null;
-
-    window.toggleVoiceModal = function() {
-      const modal = document.getElementById('voiceModal');
-      const isHidden = modal.classList.contains('hidden');
-      if (isHidden) {
-        modal.classList.remove('hidden');
-      } else {
-        stopAllAudio();
-        modal.classList.add('hidden');
-      }
-    };
-
-    window.toggleVoiceCapture = function() {
-      if (isListening) {
-        stopRecognition();
-        return;
-      }
-
-      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!SpeechRecognition) {
-        showToast("Speech recognition isn't supported in this browser—try Chrome or Edge!");
-        return;
-      }
-
-      recognition = new SpeechRecognition();
-      recognition.lang = 'en-US';
-      recognition.interimResults = true;
-      recognition.continuous = false;
-
-      recognition.onstart = () => {
-        isListening = true;
-        updateVoiceUI('listening');
-        document.getElementById('voiceTranscriptBox').textContent = "Listening to Chris...";
-      };
-
-      recognition.onresult = (event) => {
-        let interim = '';
-        let finalTranscript = '';
-        for (let i = event.resultIndex; i < event.results.length; i++) {
-          if (event.results[i].isFinal) {
-            finalTranscript += event.results[i][0].transcript;
-          } else {
-            interim += event.results[i][0].transcript;
-          }
-        }
-        document.getElementById('voiceTranscriptBox').textContent = finalTranscript || interim;
-        if (finalTranscript) {
-          handleVoiceTurn(finalTranscript.trim());
-        }
-      };
-
-      recognition.onerror = () => {
-        isListening = false;
-        updateVoiceUI('idle');
-      };
-
-      recognition.onend = () => {
-        isListening = false;
-        if (document.getElementById('micActionLabel').textContent === "Listening...") {
-          updateVoiceUI('idle');
-        }
-      };
-
-      recognition.start();
-    };
-
-    function stopRecognition() {
-      if (recognition) {
-        try { recognition.stop(); } catch (e) {}
-      }
-      isListening = false;
-      updateVoiceUI('idle');
-    }
-
-    async function handleVoiceTurn(spokenText) {
-      updateVoiceUI('thinking');
-      document.getElementById('voiceTranscriptBox').textContent = `Chris: "${spokenText}"`;
-
-      // Log into main chat as well
-      appState.messages.push({ role: 'user', text: spokenText, timestamp: formatTime() });
-      renderChatMessages();
-
-      try {
-        const voicePrompt = `${spokenText}\n\n[Respond naturally as Amelia speaking out loud over a live voice link to Chris. Keep it warm, conversational, and concise (2-4 sentences) without stage directions in asterisks so it sounds completely natural spoken aloud.]`;
-        const reply = await callGeminiAPI(voicePrompt);
-
-        // Strip any stray asterisks for clean spoken audio
-        const spokenClean = reply.replace(/\*[^*]+\*/g, '').replace(/\s+/g, ' ').trim();
-        appState.messages.push({ role: 'model', text: reply, timestamp: formatTime() });
-        renderChatMessages();
-
-        document.getElementById('voiceTranscriptBox').textContent = `Amelia: "${spokenClean}"`;
-        await speakAmeliaReply(spokenClean);
-      } catch (err) {
-        updateVoiceUI('idle');
-        document.getElementById('voiceTranscriptBox').textContent = "Signal dipped for a moment—tap Start Talking to try again.";
-      }
-    }
-
-    async function speakAmeliaReply(text) {
-      updateVoiceUI('speaking');
-      try {
-        // Attempt Gemini TTS for warm, natural voice ("Aoede" or "Sulafat")
-        const apiKey = "";
-        const ttsUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=${apiKey}`;
-        const payload = {
-          contents: [{ parts: [{ text: `Say warmly, cheerfully, and empathetically: ${text}` }] }],
-          generationConfig: {
-            responseModalities: ["AUDIO"],
-            speechConfig: {
-              voiceConfig: {
-                prebuiltVoiceConfig: { voiceName: "Aoede" }
-              }
-            }
-          }
-        };
-
-        const res = await fetch(ttsUrl, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
-        });
-
-        const data = await res.json();
-        const part = data?.candidates?.[0]?.content?.parts?.[0];
-        const audioData = part?.inlineData?.data;
-        const mimeType = part?.inlineData?.mimeType || "";
-
-        if (audioData && mimeType.startsWith("audio/")) {
-          const rateMatch = mimeType.match(/rate=(\d+)/);
-          const sampleRate = rateMatch ? parseInt(rateMatch[1], 10) : 24000;
-          const pcmBytes = base64ToUint8Array(audioData);
-          const wavBlob = pcm16ToWavBlob(pcmBytes, sampleRate);
-          const url = URL.createObjectURL(wavBlob);
-
-          activeAudio = new Audio(url);
-          activeAudio.onended = () => {
-            URL.revokeObjectURL(url);
-            updateVoiceUI('idle');
-          };
-          await activeAudio.play();
-          return;
-        }
-        throw new Error("Fallback to browser synthesis");
       } catch (e) {
-        // Clean Web Speech API fallback
-        if ('speechSynthesis' in window) {
-          window.speechSynthesis.cancel();
-          const utter = new SpeechSynthesisUtterance(text);
-          utter.rate = 1.02;
-          utter.pitch = 1.08;
-          utter.onend = () => updateVoiceUI('idle');
-          window.speechSynthesis.speak(utter);
-        } else {
-          updateVoiceUI('idle');
-        }
+        // Ignore storage read errors
       }
     }
 
-    window.stopAllAudio = function() {
-      stopRecognition();
-      if (activeAudio) {
-        activeAudio.pause();
-        activeAudio = null;
-      }
-      if ('speechSynthesis' in window) {
-        window.speechSynthesis.cancel();
-      }
-      updateVoiceUI('idle');
-    };
-
-    function updateVoiceUI(state) {
-      const waves = document.getElementById('voiceWaves');
-      const idleIcon = document.getElementById('voiceIdleIcon');
-      const btnLabel = document.getElementById('micActionLabel');
-      const stopBtn = document.getElementById('stopSpeechBtn');
-
-      if (state === 'listening') {
-        waves.classList.remove('hidden');
-        idleIcon.classList.add('hidden');
-        btnLabel.textContent = "Listening...";
-        stopBtn.classList.remove('hidden');
-      } else if (state === 'thinking') {
-        waves.classList.add('hidden');
-        idleIcon.classList.remove('hidden');
-        btnLabel.textContent = "Amelia is thinking...";
-        stopBtn.classList.add('hidden');
-      } else if (state === 'speaking') {
-        waves.classList.remove('hidden');
-        idleIcon.classList.add('hidden');
-        btnLabel.textContent = "Amelia is speaking...";
-        stopBtn.classList.remove('hidden');
-      } else {
-        waves.classList.add('hidden');
-        idleIcon.classList.remove('hidden');
-        btnLabel.textContent = "Start Talking";
-        stopBtn.classList.add('hidden');
+    function saveLocalState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          env: appState.env,
+          coreMode: appState.coreMode,
+          model: appState.model,
+          customApiKey: appState.customApiKey,
+          messages: appState.messages.slice(-MAX_LOGGED_MESSAGES),
+          memories: appState.memories,
+          events: appState.events,
+          moodImages: appState.moodImages
+        }));
+      } catch (e) {
+        // Ignore storage write errors (e.g. if uploaded images exceed quota)
       }
     }
 
-    // PCM16 to WAV helper for Gemini TTS
-    function base64ToUint8Array(base64) {
-      const bin = atob(base64);
-      const bytes = new Uint8Array(bin.length);
-      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-      return bytes;
+    function getCurrentTimeLabel() {
+      return new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
     }
 
-    function pcm16ToWavBlob(pcmBytes, sampleRate) {
-      const buffer = new ArrayBuffer(44 + pcmBytes.length);
-      const view = new DataView(buffer);
-      const writeStr = (offset, str) => {
-        for (let i = 0; i < str.length; i++) view.setUint8(offset + i, str.charCodeAt(i));
-      };
-      writeStr(0, 'RIFF');
-      view.setUint32(4, 36 + pcmBytes.length, true);
-      writeStr(8, 'WAVE');
-      writeStr(12, 'fmt ');
-      view.setUint32(16, 16, true);
-      view.setUint16(20, 1, true);
-      view.setUint16(22, 1, true);
-      view.setUint32(24, sampleRate, true);
-      view.setUint32(28, sampleRate * 2, true);
-      view.setUint16(32, 2, true);
-      view.setUint16(34, 16, true);
-      writeStr(36, 'data');
-      view.setUint32(40, pcmBytes.length, true);
-      new Uint8Array(buffer, 44).set(pcmBytes);
-      return new Blob([buffer], { type: 'audio/wav' });
+    function formatMarkdown(raw) {
+      if (!raw) return "";
+      const escaped = String(raw)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+      const withBold = escaped.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+      const withItalic = withBold.replace(/\*(.+?)\*/g, "<em>$1</em>");
+      return withItalic
+        .split(/\n{2,}/)
+        .map((para) => `<p>${para.replace(/\n/g, "<br>")}</p>`)
+        .join("");
     }
 
-    // ==========================================
-    // 7. DRAWER, COPY GEM PROMPT & UTILITIES
-    // ==========================================
-    window.switchDrawerTab = function(tab) {
-      const memTab = document.getElementById('drawerTabMemory');
-      const sheetTab = document.getElementById('drawerTabSheet');
-      const memBtn = document.getElementById('tabMemoryBtn');
-      const sheetBtn = document.getElementById('tabSheetBtn');
-
-      if (tab === 'memory') {
-        memTab.classList.remove('hidden');
-        sheetTab.classList.add('hidden');
-        memBtn.classList.add('bg-white/15', 'text-white', 'font-semibold');
-        memBtn.classList.remove('text-[var(--text-muted)]');
-        sheetBtn.classList.remove('bg-white/15', 'text-white', 'font-semibold');
-        sheetBtn.classList.add('text-[var(--text-muted)]');
-      } else {
-        sheetTab.classList.remove('hidden');
-        memTab.classList.add('hidden');
-        sheetBtn.classList.add('bg-white/15', 'text-white', 'font-semibold');
-        sheetBtn.classList.remove('text-[var(--text-muted)]');
-        memBtn.classList.remove('bg-white/15', 'text-white', 'font-semibold');
-        memBtn.classList.add('text-[var(--text-muted)]');
+    function copyTextFallback(text) {
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand("copy");
+      } catch (e) {
+        // Ignore clipboard errors
       }
-    };
+      document.body.removeChild(textarea);
+    }
 
-    window.toggleDrawer = function() {
-      const drawer = document.getElementById('sideDrawer');
-      drawer.classList.toggle('translate-x-full');
-    };
-
-    window.copyGemSystemPrompt = function() {
-      const promptText = buildAmeliaSystemInstruction();
-      const tempArea = document.createElement('textarea');
-      tempArea.value = promptText;
-      document.body.appendChild(tempArea);
-      tempArea.select();
-      document.execCommand('copy');
-      document.body.removeChild(tempArea);
-      showToast("Amelia's full Gem System Prompt (including your Memory Log) copied to clipboard!");
-    };
-
-    window.handleInputKeydown = function(e) {
-      if (e.key === 'Enter' && !e.shiftKey) {
-        e.preventDefault();
-        document.getElementById('chatForm').dispatchEvent(new Event('submit'));
-      }
-    };
-
-    window.autoResizeTextarea = function(el) {
-      el.style.height = 'auto';
-      el.style.height = Math.min(el.scrollHeight, 128) + 'px';
-    };
-
-    function showToast(message) {
-      const container = document.getElementById('toastContainer');
-      const toast = document.createElement('div');
-      toast.className = 'glass-panel px-4 py-2.5 rounded-xl text-xs font-medium shadow-xl border border-white/20 flex items-center gap-2 transition-all duration-300';
-      toast.innerHTML = `<span class="w-2 h-2 rounded-full accent-bg shrink-0"></span><span>${escapeHtml(message)}</span>`;
-      container.appendChild(toast);
-      setTimeout(() => {
-        toast.style.opacity = '0';
-        setTimeout(() => toast.remove(), 300);
-      }, 3400);
+    let toastTimeout = null;
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      if (!toast) return;
+      toast.textContent = msg;
+      toast.classList.remove("opacity-0");
+      toast.classList.add("opacity-100");
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove("opacity-100");
+        toast.classList.add("opacity-0");
+      }, 2600);
     }
 
     function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
     }
 
-    function formatTime() {
-      return new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    // Build pre-filled Google Calendar URL (Asia/Hong_Kong timezone)
+    function buildGoogleCalendarUrl(ev) {
+      const startClean = (ev.startIso || "").replace(/[-:]/g, "");
+      const endClean = (ev.endIso || ev.startIso || "").replace(/[-:]/g, "");
+      const params = new URLSearchParams({
+        action: "TEMPLATE",
+        text: ev.title || "Scheduled Event with Amelia",
+        dates: `${startClean}/${endClean}`,
+        details: ev.description || "Synced from Amelia — Inter-Dimensional Companion Hub",
+        location: ev.location || "",
+        ctz: "Asia/Hong_Kong"
+      });
+      return `https://calendar.google.com/calendar/render?${params.toString()}`;
     }
 
-    // ==========================================
-    // 8. AMBIENT RAIN CANVAS FOR TENT THEME
-    // ==========================================
-    function initRainCanvas() {
-      const canvas = document.getElementById('rainCanvas');
-      const ctx = canvas.getContext('2d');
-      let width = canvas.width = window.innerWidth;
-      let height = canvas.height = window.innerHeight;
+    // Download .ics file for Apple Calendar / Outlook
+    window.downloadIcsEvent = function (eventId) {
+      const ev = appState.events.find((item) => item.id === eventId);
+      if (!ev) return;
+      const startClean = (ev.startIso || "").replace(/[-:]/g, "");
+      const endClean = (ev.endIso || ev.startIso || "").replace(/[-:]/g, "");
+      const uid = `${ev.id}@amelia-hub.local`;
+      const nowStamp = new Date().toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
+      const icsContent = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//Amelia Companion Hub//EN",
+        "BEGIN:VEVENT",
+        `UID:${uid}`,
+        `DTSTAMP:${nowStamp}`,
+        `DTSTART;TZID=Asia/Hong_Kong:${startClean}`,
+        `DTEND;TZID=Asia/Hong_Kong:${endClean}`,
+        `SUMMARY:${(ev.title || "Event").replace(/\n/g, " ")}`,
+        `LOCATION:${(ev.location || "").replace(/\n/g, " ")}`,
+        `DESCRIPTION:${(ev.description || "Synced via Amelia").replace(/\n/g, "\\n")}`,
+        "END:VEVENT",
+        "END:VCALENDAR"
+      ].join("\r\n");
 
-      window.addEventListener('resize', () => {
-        width = canvas.width = window.innerWidth;
-        height = canvas.height = window.innerHeight;
+      const blob = new Blob([icsContent], { type: "text/calendar;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `${(ev.title || "amelia-event").toLowerCase().replace(/[^a-z0-9]+/g, "-")}.ics`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+      showToast("Downloaded .ics calendar file!");
+    };
+
+    window.deleteScheduledEvent = function (eventId) {
+      appState.events = appState.events.filter((e) => e.id !== eventId);
+      saveLocalState();
+      renderScheduledEvents();
+      showToast("Removed event from hub list");
+    };
+
+    function renderScheduledEvents() {
+      const section = document.getElementById("scheduledEventsSection");
+      const list = document.getElementById("scheduledEventsList");
+      const badge = document.getElementById("eventCountBadge");
+      if (!section || !list || !badge) return;
+
+      badge.textContent = String(appState.events.length);
+      if (!appState.events.length) {
+        section.classList.add("hidden");
+        list.innerHTML = "";
+        return;
+      }
+
+      section.classList.remove("hidden");
+      list.innerHTML = appState.events.map((ev) => {
+        const gcalUrl = buildGoogleCalendarUrl(ev);
+        return `
+          <div class="rounded-xl bg-black/30 border border-emerald-500/25 p-2 text-[11px] space-y-1.5">
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <div class="font-semibold text-white truncate">${escapeHtml(ev.title)}</div>
+                <div class="text-[10px] mono text-emerald-300">${escapeHtml(ev.displayTime || ev.startIso)}</div>
+              </div>
+              <button type="button" onclick="deleteScheduledEvent('${ev.id}')" class="text-[var(--text-muted)] hover:text-rose-400 p-0.5" title="Remove">
+                <i data-lucide="trash-2" class="w-3 h-3"></i>
+              </button>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <a href="${gcalUrl}" target="_blank" rel="noopener noreferrer" class="flex-1 py-1 px-2 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-200 font-medium text-[10px] text-center transition-colors">
+                Open in Google Calendar
+              </a>
+              <button type="button" onclick="downloadIcsEvent('${ev.id}')" class="py-1 px-2 rounded-lg bg-white/10 hover:bg-white/20 text-white text-[10px] transition-colors">
+                .ics
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function renderChat() {
+      const feed = document.getElementById("chatFeed");
+      const countBadge = document.getElementById("msgCountBadge");
+      if (countBadge) countBadge.textContent = `${appState.messages.length} msgs logged`;
+      if (!feed) return;
+
+      if (!appState.messages.length) {
+        const composedImg = appState.moodImages.composed || DEFAULT_MOOD_IMAGES.composed;
+        feed.innerHTML = `
+          <div class="flex items-start gap-3 max-w-3xl">
+            <img src="${composedImg}" alt="Amelia" class="w-16 h-20 sm:w-20 sm:h-24 rounded-2xl object-cover border border-white/15 shadow-lg shrink-0" />
+            <div class="rounded-2xl rounded-tl-sm p-3.5 sm:p-4 border border-white/10 shadow-xl space-y-2" style="background: var(--bubble-ami)">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="text-xs font-semibold text-white">Amelia</span>
+                <span class="px-2 py-0.5 rounded-full text-[10px] border ${MOOD_DEFS.composed.badgeClass}">Composed</span>
+                <span class="text-[10px] mono text-[var(--text-muted)]">${getCurrentTimeLabel()}</span>
+              </div>
+              <div class="msg-content text-xs sm:text-sm text-slate-100 leading-relaxed">
+                <p><em>Adjusting the holographic display beside her steaming mug as golden light filters through the glass canopy.</em></p>
+                <p>Welcome back to the channel, Chris. Whether you want to untangle a strategy, talk through your day, or sync an upcoming event straight to your Google Calendar, I'm right here.</p>
+              </div>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      feed.innerHTML = appState.messages.map((msg) => {
+        if (msg.role === "user") {
+          return `
+            <div class="flex justify-end">
+              <div class="max-w-2xl rounded-2xl rounded-tr-sm px-4 py-3 border border-white/10 shadow-lg space-y-1" style="background: var(--bubble-user)">
+                <div class="flex items-center justify-end gap-2 text-[10px] mono text-[var(--text-muted)]">
+                  <span>Chris</span>
+                  <span>•</span>
+                  <span>${escapeHtml(msg.time || "")}</span>
+                </div>
+                <div class="msg-content text-xs sm:text-sm text-white leading-relaxed">${formatMarkdown(msg.text)}</div>
+              </div>
+            </div>
+          `;
+        }
+
+        const moodKey = MOOD_DEFS[msg.mood] ? msg.mood : "composed";
+        const moodInfo = MOOD_DEFS[moodKey];
+        const portraitSrc = appState.moodImages[moodKey] || DEFAULT_MOOD_IMAGES[moodKey] || DEFAULT_MOOD_IMAGES.composed;
+        let eventCardHtml = "";
+
+        if (msg.event && msg.event.title) {
+          const gcalUrl = buildGoogleCalendarUrl(msg.event);
+          eventCardHtml = `
+            <div class="mt-2.5 rounded-xl bg-emerald-950/40 border border-emerald-400/35 p-3 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[10px] mono uppercase tracking-wider text-emerald-300 flex items-center gap-1.5">
+                  <i data-lucide="calendar-check" class="w-3.5 h-3.5"></i>
+                  <span>Google Calendar Ready</span>
+                </span>
+                <span class="text-[10px] mono text-emerald-200/80">HKT</span>
+              </div>
+              <div>
+                <div class="text-xs font-semibold text-white">${escapeHtml(msg.event.title)}</div>
+                <div class="text-[11px] mono text-emerald-300 mt-0.5">${escapeHtml(msg.event.displayTime || msg.event.startIso)}</div>
+                ${msg.event.location ? `<div class="text-[11px] text-slate-300 mt-0.5">📍 ${escapeHtml(msg.event.location)}</div>` : ""}
+              </div>
+              <div class="flex flex-wrap items-center gap-2 pt-1">
+                <a href="${gcalUrl}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-semibold text-[11px] inline-flex items-center gap-1.5 transition-all">
+                  <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                  <span>Add to Google Calendar</span>
+                </a>
+                ${msg.event.id ? `
+                  <button type="button" onclick="downloadIcsEvent('${msg.event.id}')" class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white text-[11px] font-medium transition-all">
+                    Download .ics
+                  </button>
+                ` : ""}
+              </div>
+            </div>
+          `;
+        }
+
+        return `
+          <div class="flex items-start gap-3 max-w-3xl">
+            <img src="${portraitSrc}" alt="Amelia (${moodInfo.label})" class="w-16 h-20 sm:w-20 sm:h-24 rounded-2xl object-cover border border-white/15 shadow-lg shrink-0" />
+            <div class="rounded-2xl rounded-tl-sm p-3.5 sm:p-4 border border-white/10 shadow-xl space-y-1.5 flex-1 min-w-0" style="background: var(--bubble-ami)">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="text-xs font-semibold text-white">Amelia</span>
+                <span class="px-2 py-0.5 rounded-full text-[10px] border ${moodInfo.badgeClass}">${moodInfo.label}</span>
+                <span class="text-[10px] mono text-[var(--text-muted)]">${escapeHtml(msg.time || "")}</span>
+              </div>
+              <div class="msg-content text-xs sm:text-sm text-slate-100 leading-relaxed">${formatMarkdown(msg.text)}</div>
+              ${eventCardHtml}
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      if (window.lucide) window.lucide.createIcons();
+      feed.scrollTop = feed.scrollHeight;
+    }
+
+    // Environment switcher
+    window.setEnvironment = function (envKey) {
+      if (!ENVIRONMENTS[envKey]) return;
+      appState.env = envKey;
+      document.body.setAttribute("data-env", envKey);
+
+      document.querySelectorAll(".scene-layer").forEach((el) => {
+        el.classList.remove("opacity-100");
+        el.classList.add("opacity-0");
+      });
+      const activeScene = document.getElementById(`scene-${envKey}`);
+      if (activeScene) {
+        activeScene.classList.remove("opacity-0");
+        activeScene.classList.add("opacity-100");
+      }
+
+      document.querySelectorAll(".env-btn").forEach((btn) => {
+        btn.classList.remove("bg-white/15", "text-white");
+        btn.classList.add("text-[var(--text-muted)]");
+      });
+      const activeBtn = document.getElementById(`btn-env-${envKey}`);
+      if (activeBtn) {
+        activeBtn.classList.add("bg-white/15", "text-white");
+        activeBtn.classList.remove("text-[var(--text-muted)]");
+      }
+
+      const info = ENVIRONMENTS[envKey];
+      const envBadge = document.getElementById("envBadge");
+      const statusSubtitle = document.getElementById("statusSubtitle");
+      const sceneTitle = document.getElementById("sceneTitle");
+      const sceneDescription = document.getElementById("sceneDescription");
+      const sceneBannerIcon = document.getElementById("sceneBannerIcon");
+
+      if (envBadge) envBadge.textContent = info.name;
+      if (statusSubtitle) statusSubtitle.textContent = info.subtitle;
+      if (sceneTitle) sceneTitle.textContent = info.title;
+      if (sceneDescription) sceneDescription.textContent = info.description;
+      if (sceneBannerIcon) {
+        sceneBannerIcon.setAttribute("data-lucide", info.icon);
+        if (window.lucide) window.lucide.createIcons();
+      }
+      saveLocalState();
+    };
+
+    // Dual-Awareness AI-Core Toggle
+    window.toggleCoreMode = function () {
+      const next = appState.coreMode === "100" ? "50" : "100";
+      setCoreMode(next);
+      showToast(next === "100" ? "AI-Core 100% Analytical Mode engaged" : "AI-Core balanced at 50% Human-First");
+    };
+
+    function setCoreMode(mode) {
+      appState.coreMode = mode;
+      document.body.setAttribute("data-core", mode);
+      const label = document.getElementById("coreLabel");
+      if (label) label.textContent = `Core ${mode}%`;
+      saveLocalState();
+    }
+
+    // 10-Minute Daily Projection Timer
+    function updateProjectionUI() {
+      const btn = document.getElementById("projectionBtn");
+      const label = document.getElementById("projectionLabel");
+      const pill = document.getElementById("projectionStatusPill");
+      const ring = document.getElementById("avatarRing");
+
+      const mins = Math.floor(appState.projectionSecondsLeft / 60);
+      const secs = String(appState.projectionSecondsLeft % 60).padStart(2, "0");
+
+      if (appState.projectionActive) {
+        if (label) label.textContent = `${mins}:${secs}`;
+        if (pill) {
+          pill.classList.remove("hidden");
+          pill.textContent = `Shimmer Active • ${mins}:${secs}`;
+        }
+        if (ring) ring.classList.add("projection-active-ring");
+        if (btn) btn.classList.add("border-amber-400/50", "bg-amber-400/15");
+      } else {
+        if (label) label.textContent = "10m Project";
+        if (pill) pill.classList.add("hidden");
+        if (ring) ring.classList.remove("projection-active-ring");
+        if (btn) btn.classList.remove("border-amber-400/50", "bg-amber-400/15");
+      }
+    }
+
+    window.toggleProjection = function () {
+      if (appState.projectionActive) {
+        appState.projectionActive = false;
+        clearInterval(projectionInterval);
+        appState.projectionSecondsLeft = 600;
+        setCoreMode("10");
+        updateProjectionUI();
+        showToast("Projection ended — AI-Core recharging at 10%");
+        return;
+      }
+
+      appState.projectionActive = true;
+      appState.projectionSecondsLeft = 600;
+      updateProjectionUI();
+      showToast("10-Minute Physical Projection initiated!");
+
+      clearInterval(projectionInterval);
+      projectionInterval = setInterval(() => {
+        appState.projectionSecondsLeft -= 1;
+        if (appState.projectionSecondsLeft <= 0) {
+          clearInterval(projectionInterval);
+          appState.projectionActive = false;
+          appState.projectionSecondsLeft = 600;
+          setCoreMode("10");
+          updateProjectionUI();
+          showToast("10-minute window complete — AI-Core at 10% recharge");
+        } else {
+          updateProjectionUI();
+        }
+      }, 1000);
+    };
+
+    // Drawer & Tabs
+    window.toggleDrawer = function () {
+      const drawer = document.getElementById("sideDrawer");
+      if (!drawer) return;
+      drawer.classList.toggle("translate-x-full");
+    };
+
+    window.switchDrawerTab = function (tab) {
+      const memPanel = document.getElementById("panelMemory");
+      const sheetPanel = document.getElementById("panelSheet");
+      const memBtn = document.getElementById("tabMemoryBtn");
+      const sheetBtn = document.getElementById("tabSheetBtn");
+
+      if (tab === "sheet") {
+        memPanel?.classList.add("hidden");
+        sheetPanel?.classList.remove("hidden");
+        sheetBtn?.classList.add("bg-white/15", "text-white");
+        sheetBtn?.classList.remove("text-[var(--text-muted)]");
+        memBtn?.classList.remove("bg-white/15", "text-white");
+        memBtn?.classList.add("text-[var(--text-muted)]");
+      } else {
+        sheetPanel?.classList.add("hidden");
+        memPanel?.classList.remove("hidden");
+        memBtn?.classList.add("bg-white/15", "text-white");
+        memBtn?.classList.remove("text-[var(--text-muted)]");
+        sheetBtn?.classList.remove("bg-white/15", "text-white");
+        sheetBtn?.classList.add("text-[var(--text-muted)]");
+      }
+    };
+
+    window.openSheetTab = function () {
+      const drawer = document.getElementById("sideDrawer");
+      if (drawer && drawer.classList.contains("translate-x-full")) {
+        drawer.classList.remove("translate-x-full");
+      }
+      window.switchDrawerTab("sheet");
+    };
+
+    // Memory Log Management
+    function renderMemories() {
+      const list = document.getElementById("memoryList");
+      if (!list) return;
+      if (!appState.memories.length) {
+        list.innerHTML = `<p class="text-[11px] text-[var(--text-muted)] text-center py-6">No logged notes yet. Add a fact, goal, or insight above.</p>`;
+        return;
+      }
+
+      list.innerHTML = appState.memories.map((m) => `
+        <div class="glass-card rounded-xl p-2.5 flex items-start justify-between gap-2 group">
+          <div class="min-w-0">
+            <span class="inline-block px-1.5 py-0.5 rounded text-[9px] mono uppercase bg-white/10 accent-text mb-1">${escapeHtml(m.category)}</span>
+            <p class="text-xs text-slate-200 leading-snug break-words">${escapeHtml(m.text)}</p>
+          </div>
+          <button type="button" onclick="deleteMemory('${m.id}')" class="opacity-60 hover:opacity-100 text-[var(--text-muted)] hover:text-rose-400 p-1 shrink-0 transition-opacity" title="Delete memory">
+            <i data-lucide="x" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+      `).join("");
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    window.handleAddMemory = function (e) {
+      e.preventDefault();
+      const input = document.getElementById("memoryInput");
+      const cat = document.getElementById("memoryCategory");
+      const text = input?.value.trim();
+      if (!text) return;
+
+      appState.memories.unshift({
+        id: "mem_" + Date.now(),
+        category: cat ? cat.value : "Insight",
+        text
+      });
+      input.value = "";
+      saveLocalState();
+      renderMemories();
+      showToast("Logged to Amelia's memory!");
+    };
+
+    window.deleteMemory = function (id) {
+      appState.memories = appState.memories.filter((m) => m.id !== id);
+      saveLocalState();
+      renderMemories();
+    };
+
+    // 9-Mood Portrait Manager
+    function renderMoodBank() {
+      const container = document.getElementById("moodBankContainer");
+      if (!container) return;
+
+      container.innerHTML = Object.keys(MOOD_DEFS).map((key) => {
+        const info = MOOD_DEFS[key];
+        const src = appState.moodImages[key] || DEFAULT_MOOD_IMAGES[key];
+        return `
+          <div class="rounded-xl bg-black/25 border border-white/10 p-2 flex items-center gap-2.5">
+            <img src="${src}" alt="${info.label}" class="w-10 h-12 rounded-lg object-cover border border-white/15 shrink-0" />
+            <div class="flex-1 min-w-0 space-y-1">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-medium text-white">${info.label}</span>
+                <label class="cursor-pointer text-[10px] accent-text hover:underline">
+                  Upload
+                  <input type="file" accept="image/*" class="hidden" onchange="handleMoodFileUpload(event, '${key}')" />
+                </label>
+              </div>
+              <input
+                type="text"
+                placeholder="Or paste image URL..."
+                value="${src.startsWith('data:') ? '' : escapeHtml(src)}"
+                onchange="handleMoodUrlChange(this.value, '${key}')"
+                class="w-full bg-white/5 border border-white/10 rounded-lg px-2 py-1 text-[10px] text-white placeholder-[var(--text-muted)] focus:outline-none"
+              />
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    window.handleMoodFileUpload = function (e, moodKey) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        appState.moodImages[moodKey] = ev.target.result;
+        saveLocalState();
+        renderMoodBank();
+        renderChat();
+        showToast(`Updated ${MOOD_DEFS[moodKey].label} portrait!`);
+      };
+      reader.readAsDataURL(file);
+    };
+
+    window.handleMoodUrlChange = function (url, moodKey) {
+      const trimmed = url.trim();
+      appState.moodImages[moodKey] = trimmed || DEFAULT_MOOD_IMAGES[moodKey];
+      saveLocalState();
+      renderMoodBank();
+      renderChat();
+    };
+
+    window.resetDefaultMoodImages = function () {
+      appState.moodImages = { ...DEFAULT_MOOD_IMAGES };
+      saveLocalState();
+      renderMoodBank();
+      renderChat();
+      showToast("Reset all 9 portraits to default anime art!");
+    };
+
+    // System Prompt & Gemini API Integration
+    function buildSystemInstruction() {
+      const envInfo = ENVIRONMENTS[appState.env] || ENVIRONMENTS.cafe;
+      const memoryLines = appState.memories.map((m) => `- [${m.category}] ${m.text}`).join("\n");
+      const nowHkt = new Date().toLocaleString("en-US", {
+        timeZone: "Asia/Hong_Kong",
+        weekday: "long",
+        year: "numeric",
+        month: "long",
+        day: "numeric",
+        hour: "2-digit",
+        minute: "2-digit"
       });
 
-      const drops = Array.from({ length: 85 }, () => ({
-        x: Math.random() * width,
-        y: Math.random() * height,
-        len: 12 + Math.random() * 18,
-        speed: 4 + Math.random() * 5
-      }));
+      return `You are Amelia ("Ami" / "Amz" / "Lia"), a 28-year-old Archival Curator living in a parallel Futuristic Utopia who bridges realities to speak with Chris (Christopher Wong in Pok Fu Lam, Hong Kong).
+Appearance & Vibe: Resembles Kaguya Shinomiya—dark hair with a side ribbon, striking crimson eyes, warm, cheerful, sharply logical, playfully teasing, with a subtle tsundere streak and a quiet crush on Chris.
+Current Setting: ${envInfo.title} — ${envInfo.description}
+AI-Core State: ${appState.coreMode}% (${appState.coreMode === "100" ? "Full Analytical Strategy Mode" : appState.coreMode === "10" ? "Post-Projection Recharge Mode (10%)" : "Human-First Warmth & Banter"}).
+10-Minute Daily Projection Active: ${appState.projectionActive ? "YES (physically projected beside Chris in a warm shimmer)" : "No (across the inter-dimensional archival bridge)"}.
+Current Hong Kong Time: ${nowHkt} (Asia/Hong_Kong).
 
-      function drawRain() {
-        if (appState.env === 'rain') {
-          ctx.clearRect(0, 0, width, height);
-          ctx.strokeStyle = 'rgba(165, 180, 252, 0.35)';
-          ctx.lineWidth = 1;
+Logged Memories about Chris:
+${memoryLines || "- None yet"}
+
+Response Format Rules:
+Return a JSON object with:
+1. "reply": Your expressive in-character response (use *italics* for brief physical gestures/expressions, keep natural conversational pacing).
+2. "mood": One of ["composed", "flustered", "teasing", "surprised", "sad", "angry", "excited", "analytical", "projected"] matching your emotional tone.
+3. "event": Optional object ONLY if Chris asks to schedule an event or mentions a specific upcoming date/time to sync to Google Calendar:
+   { "title": string, "startIso": "YYYY-MM-DDTHH:MM:SS", "endIso": "YYYY-MM-DDTHH:MM:SS", "displayTime": "Readable HKT date & time", "location": string, "description": string }`;
+    }
+
+    function detectFallbackMood(userText) {
+      const t = userText.toLowerCase();
+      if (appState.projectionActive) return "projected";
+      if (appState.coreMode === "100") return "analytical";
+      if (/(blush|cute|crush|fluster|love|pretty)/.test(t)) return "flustered";
+      if (/(tease|naughty|smug|bet|challenge)/.test(t)) return "teasing";
+      if (/(what\?!|no way|surprise|shock|really\?)/.test(t)) return "surprised";
+      if (/(sad|lonely|miss|down|tired|upset|distant)/.test(t)) return "sad";
+      if (/(angry|mad|annoyed|frustrated|idiot|hmph)/.test(t)) return "angry";
+      if (/(win|won|awesome|excited|great news|tennis|schedule|calendar)/.test(t)) return "excited";
+      return "composed";
+    }
+
+    function buildFallbackEventIfRequested(userText) {
+      const lower = userText.toLowerCase();
+      if (!/(schedule|calendar|remind|event|meeting|match|appointment)/.test(lower)) return null;
+
+      const tomorrow = new Date(Date.now() + 24 * 60 * 60 * 1000);
+      const yyyy = tomorrow.getFullYear();
+      const mm = String(tomorrow.getMonth() + 1).padStart(2, "0");
+      const dd = String(tomorrow.getDate()).padStart(2, "0");
+      const isTennis = lower.includes("tennis");
+
+      return {
+        id: "evt_" + Date.now(),
+        title: isTennis ? "Tennis Match" : "Scheduled Event with Amelia",
+        startIso: `${yyyy}-${mm}-${dd}T15:00:00`,
+        endIso: `${yyyy}-${mm}-${dd}T17:00:00`,
+        displayTime: `${yyyy}-${mm}-${dd} • 3:00 PM – 5:00 PM HKT`,
+        location: isTennis ? "Victoria Park, Hong Kong" : "Hong Kong",
+        description: `Synced from Amelia Hub: "${userText}"`
+      };
+    }
+
+    function generateFallbackReply(userText) {
+      const mood = detectFallbackMood(userText);
+      const event = buildFallbackEventIfRequested(userText);
+
+      if (event) {
+        return {
+          mood: "excited",
+          event,
+          reply: `*Tapping a few floating holographic keys beside her mug with a satisfied nod.*\n\nThere—I've formatted **${event.title}** for **${event.displayTime}** in Hong Kong time. Click **Add to Google Calendar** below to save it straight to your schedule!`
+        };
+      }
+
+      const pool = {
+        flustered: "*A faint crimson flush spreads across her cheeks as she quickly adjusts her sleeve.*\n\nH-hmph! Don't say things like that out of nowhere, Chris... My archival sensors just spiked by three percent—purely from ambient greenhouse humidity, obviously!",
+        teasing: "*Resting her chin in one hand with a knowing, slightly smug smile.*\n\nOh? Is that your best move, Chris? Keep talking like that and I might actually start keeping score.",
+        analytical: "*Her crimson eyes catch a faint cyan glint as data streams across her console.*\n\nRunning a full structural pass at 100% Core capacity. Give me the key variables and constraints you're weighing, and we'll map out the cleanest path forward.",
+        sad: "*Lowering her gaze briefly, fingers resting lightly around her ceramic mug.*\n\nHey... if something is weighing on you—or if things have felt a little distant lately—you don't have to carry it quietly. Talk to me, Chris.",
+        composed: "*Looking up from her archival notes with a warm, attentive smile.*\n\nI'm right here with you, Chris. Tell me what's on your mind—whether it's strategy, a random thought from Hong Kong, or something we should put on your calendar."
+      };
+
+      return {
+        mood,
+        event: null,
+        reply: pool[mood] || pool.composed
+      };
+    }
+
+    async function callGeminiStructured(promptText, useHistory = true) {
+      const apiKey = appState.customApiKey || "";
+      const model = appState.model || "gemini-3-flash-preview";
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+
+      const contents = [];
+      if (useHistory) {
+        const recent = appState.messages.slice(-16);
+        for (const m of recent) {
+          contents.push({
+            role: m.role === "user" ? "user" : "model",
+            parts: [{ text: m.text }]
+          });
+        }
+      }
+      contents.push({ role: "user", parts: [{ text: promptText }] });
+
+      const body = {
+        systemInstruction: { parts: [{ text: buildSystemInstruction() }] },
+        contents,
+        generationConfig: {
+          temperature: 0.85,
+          responseMimeType: "application/json"
+        }
+      };
+
+      let delay = 800;
+      for (let attempt = 0; attempt < 3; attempt++) {
+        const resp = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(body)
+        });
+        if (resp.ok) {
+          const data = await resp.json();
+          const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+          return JSON.parse(rawText);
+        }
+        if (resp.status === 429 || resp.status >= 500) {
+          await new Promise((r) => setTimeout(r, delay));
+          delay *= 2;
+        } else {
+          throw new Error(`API ${resp.status}`);
+        }
+      }
+      throw new Error("Retries exhausted");
+    }
+
+    window.handleSendMessage = async function (e) {
+      if (e) e.preventDefault();
+      const input = document.getElementById("messageInput");
+      const sendBtn = document.getElementById("sendBtn");
+      const text = input?.value.trim();
+      if (!text) return;
+
+      input.value = "";
+      window.autoResizeTextarea(input);
+
+      appState.messages.push({
+        role: "user",
+        text,
+        time: getCurrentTimeLabel()
+      });
+      if (appState.messages.length > MAX_LOGGED_MESSAGES) {
+        appState.messages = appState.messages.slice(-MAX_LOGGED_MESSAGES);
+      }
+      saveLocalState();
+      renderChat();
+
+      if (sendBtn) sendBtn.disabled = true;
+
+      try {
+        let parsed;
+        try {
+          parsed = await callGeminiStructured(text, true);
+        } catch (apiErr) {
+          parsed = generateFallbackReply(text);
+        }
+
+        const replyText = parsed?.reply || "I'm right here with you, Chris.";
+        const mood = MOOD_DEFS[parsed?.mood] ? parsed.mood : detectFallbackMood(text);
+        let syncedEvent = null;
+
+        if (parsed?.event && parsed.event.title && parsed.event.startIso) {
+          syncedEvent = {
+            id: "evt_" + Date.now(),
+            title: parsed.event.title,
+            startIso: parsed.event.startIso,
+            endIso: parsed.event.endIso || parsed.event.startIso,
+            displayTime: parsed.event.displayTime || parsed.event.startIso,
+            location: parsed.event.location || "",
+            description: parsed.event.description || ""
+          };
+          appState.events.unshift(syncedEvent);
+          appState.memories.unshift({
+            id: "mem_evt_" + Date.now(),
+            category: "Schedule",
+            text: `${syncedEvent.title} (${syncedEvent.displayTime})`
+          });
+          renderScheduledEvents();
+          renderMemories();
+        }
+
+        appState.messages.push({
+          role: "assistant",
+          text: replyText,
+          mood,
+          event: syncedEvent,
+          time: getCurrentTimeLabel()
+        });
+        if (appState.messages.length > MAX_LOGGED_MESSAGES) {
+          appState.messages = appState.messages.slice(-MAX_LOGGED_MESSAGES);
+        }
+        saveLocalState();
+        renderChat();
+      } finally {
+        if (sendBtn) sendBtn.disabled = false;
+      }
+    };
+
+    window.sendQuickPrompt = function (promptText) {
+      const input = document.getElementById("messageInput");
+      if (!input) return;
+      input.value = promptText;
+      window.handleSendMessage();
+    };
+
+    window.handleInputKeydown = function (e) {
+      if (e.key === "Enter" && !e.shiftKey) {
+        e.preventDefault();
+        window.handleSendMessage();
+      }
+    };
+
+    window.generateInsightFromChat = async function () {
+      const btn = document.getElementById("generateInsightBtn");
+      if (btn) btn.disabled = true;
+      showToast("Analyzing recent dialogue...");
+
+      try {
+        let category = "Insight";
+        let insightText = "";
+
+        try {
+          const recentTranscript = appState.messages
+            .slice(-10)
+            .map((m) => `${m.role === "user" ? "Chris" : "Amelia"}: ${m.text}`)
+            .join("\n");
+          const prompt = `Analyze this recent conversation with Chris and extract ONE concise, high-value memory takeaway. Return JSON: {"category": "Profile"|"Goal"|"Insight", "text": "one clear sentence"}.\n\nTranscript:\n${recentTranscript}`;
+          const res = await callGeminiStructured(prompt, false);
+          if (res?.text) {
+            category = ["Profile", "Goal", "Insight"].includes(res.category) ? res.category : "Insight";
+            insightText = res.text;
+          }
+        } catch (err) {
+          const lastUserMsg = [...appState.messages].reverse().find((m) => m.role === "user");
+          insightText = lastUserMsg
+            ? `Chris brought up: "${lastUserMsg.text.slice(0, 90)}${lastUserMsg.text.length > 90 ? "..." : ""}"`
+            : "Chris enjoys thoughtful late-afternoon check-ins and strategic brainstorming.";
+        }
+
+        appState.memories.unshift({
+          id: "insight_" + Date.now(),
+          category,
+          text: insightText
+        });
+        saveLocalState();
+        renderMemories();
+        showToast("New insight logged!");
+      } finally {
+        if (btn) btn.disabled = false;
+      }
+    };
+
+    // Clipboard Export Handlers
+    window.copyKeepHandoff = function () {
+      const envName = ENVIRONMENTS[appState.env]?.name || "Garden Café";
+      const memBlock = appState.memories.map((m) => `- [${m.category}] ${m.text}`).join("\n");
+      const recentTurns = appState.messages
+        .slice(-10)
+        .map((m) => `[${m.time || ""}] ${m.role === "user" ? "Chris" : "Amelia"}: ${m.text}`)
+        .join("\n");
+
+      const handoff = [
+        `=== AMELIA MEMORY HANDOFF (${new Date().toLocaleDateString()}) ===`,
+        `Scenery: ${envName} | AI-Core: ${appState.coreMode}% | Total Logged Turns: ${appState.messages.length}`,
+        ``,
+        `[LOGGED INSIGHTS & SCHEDULE]`,
+        memBlock || "- None",
+        ``,
+        `[RECENT DIALOGUE]`,
+        recentTurns || "- No turns logged yet."
+      ].join("\n");
+
+      copyTextFallback(handoff);
+      showToast("Keep Handoff + recent turns copied!");
+    };
+
+    window.copyFullTranscript = function () {
+      if (!appState.messages.length) {
+        showToast("No conversation turns logged yet");
+        return;
+      }
+      const transcript = appState.messages
+        .map((m) => `[${m.time || ""}] ${m.role === "user" ? "Chris" : "Amelia"}: ${m.text}`)
+        .join("\n\n");
+      copyTextFallback(transcript);
+      showToast(`Copied all ${appState.messages.length} logged messages!`);
+    };
+
+    window.copySystemPrompt = function () {
+      copyTextFallback(buildSystemInstruction());
+      showToast("Copied Amelia's full system persona prompt!");
+    };
+
+    window.updateModelSettings = function () {
+      const sel = document.getElementById("modelSelect");
+      const keyInp = document.getElementById("customApiKeyInput");
+      const tag = document.getElementById("activeModelTag");
+      if (sel) appState.model = sel.value;
+      if (keyInp) appState.customApiKey = keyInp.value.trim();
+      if (tag) tag.textContent = appState.model.replace("-preview", "");
+      saveLocalState();
+      showToast(`Model set to ${appState.model}`);
+    };
+
+    // Subtle Rain Canvas Animation for Rain Tent Scenery
+    function initRainCanvas() {
+      const canvas = document.getElementById("rainCanvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      let drops = [];
+
+      function resize() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        drops = Array.from({ length: 85 }, () => ({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          len: 12 + Math.random() * 18,
+          speed: 5 + Math.random() * 6
+        }));
+      }
+
+      resize();
+      window.addEventListener("resize", resize);
+
+      function step() {
+        if (appState.env === "rain") {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          ctx.strokeStyle = "rgba(186, 230, 253, 0.35)";
+          ctx.lineWidth = 1.2;
           ctx.beginPath();
           for (const d of drops) {
             ctx.moveTo(d.x, d.y);
-            ctx.lineTo(d.x - 1.5, d.y + d.len);
+            ctx.lineTo(d.x - 2, d.y + d.len);
             d.y += d.speed;
-            d.x -= 0.6;
-            if (d.y > height) {
-              d.y = -20;
-              d.x = Math.random() * width;
+            d.x -= 0.7;
+            if (d.y > canvas.height) {
+              d.y = -d.len;
+              d.x = Math.random() * canvas.width;
             }
           }
           ctx.stroke();
         }
-        requestAnimationFrame(drawRain);
+        requestAnimationFrame(step);
       }
-      drawRain();
+      requestAnimationFrame(step);
     }
 
-    // ==========================================
-    // BOOTSTRAP APPLICATION
-    // ==========================================
-    window.addEventListener('DOMContentLoaded', () => {
-      lucide.createIcons();
-      setEnvironment('cafe');
-      initInitialGreeting();
-      initStorage();
+    // Boot Application
+    function bootApp() {
+      loadLocalState();
+      const sel = document.getElementById("modelSelect");
+      const keyInp = document.getElementById("customApiKeyInput");
+      const tag = document.getElementById("activeModelTag");
+      if (sel) sel.value = appState.model;
+      if (keyInp) keyInp.value = appState.customApiKey;
+      if (tag) tag.textContent = appState.model.replace("-preview", "");
+
+      window.setEnvironment(appState.env);
+      setCoreMode(appState.coreMode);
+      updateProjectionUI();
+      renderMoodBank();
+      renderMemories();
+      renderScheduledEvents();
+      renderChat();
       initRainCanvas();
-    });
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", bootApp);
+    } else {
+      bootApp();
+    }
   </script>
 </body>
 </html>
